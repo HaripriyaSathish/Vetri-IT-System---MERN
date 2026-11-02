@@ -263,9 +263,153 @@ function AudienceArt() {
   );
 }
 
-const ARTS = { hero: HeroScene, logo: LogoArt, card: CardArt, brochure: BrochureArt, package: PackageArt, profile: ProfileArt, audience: AudienceArt };
+const Heart = ({ x, y, s = 1, c = '#ff4f7b', className, d = 0 }) => (
+  <path className={className} style={{ animationDelay: `${d}s` }} fill={c}
+    d={`M${x} ${y + 8 * s}c${-14 * s} ${-10 * s} ${-12 * s} ${-22 * s} ${-4 * s} ${-22 * s}c${4 * s} 0 ${4 * s} ${4 * s} ${4 * s} ${5 * s}c0 ${-1 * s} 0 ${-5 * s} ${4 * s} ${-5 * s}c${8 * s} 0 ${10 * s} ${12 * s} ${-4 * s} ${22 * s}z`} />
+);
+
+// Marketer with a megaphone beside a live analytics dashboard, a Google-style search bar,
+// social reactions popping up and an arrow hitting the target (Digital Marketing hero)
+function MarketingScene() {
+  return (
+    <svg viewBox="0 0 560 480">
+      <defs>
+        <linearGradient id="dm-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#e8efff" /><stop offset="1" stopColor="#fff1ea" /></linearGradient>
+        <linearGradient id="dm-area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#e7510c" stopOpacity=".28" /><stop offset="1" stopColor="#e7510c" stopOpacity="0" /></linearGradient>
+      </defs>
+      <circle cx="290" cy="240" r="205" fill="url(#dm-bg)" />
+      <circle className="da-orbit" cx="290" cy="240" r="228" fill="none" stroke="#c9d6f2" strokeWidth="2" strokeDasharray="4 12" />
+
+      {/* analytics dashboard */}
+      <g transform="translate(18 36)"><g className="da-float-sm">
+        <rect x="250" y="150" width="270" height="200" rx="18" fill="#fff" stroke="#e3e9f4" strokeWidth="2" />
+        <rect x="250" y="150" width="270" height="34" rx="18" fill="#002673" /><rect x="250" y="168" width="270" height="16" fill="#002673" />
+        {['#ff6b5c', '#ffc83d', '#18b47b'].map((c, i) => <circle key={c} cx={270 + i * 14} cy="167" r="4" fill={c} />)}
+        <rect x="318" y="160" width="150" height="15" rx="7.5" fill="#1d3f8f" />
+        {[['#e8efff', '#002673'], ['#fff1ea', '#e7510c'], ['#dff5ec', '#18b47b']].map(([bg, c], i) => (
+          <g key={bg} transform={`translate(${264 + i * 84} 196)`}>
+            <rect width="74" height="40" rx="9" fill={bg} />
+            <rect x="9" y="9" width="30" height="5" rx="2.5" fill={c} opacity=".45" />
+            <rect className="da-bar" style={{ animationDelay: `${i * 0.3}s` }} x="9" y="20" width="40" height="11" rx="4" fill={c} />
+            <path d="M58 30 l6 -8 l6 8" fill="none" stroke={c} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+          </g>
+        ))}
+        {[270, 295, 320].map((y) => <line key={y} x1="264" y1={y} x2="506" y2={y} stroke="#eef3fc" strokeWidth="1.5" />)}
+        {[20, 30, 26, 40, 36, 52, 48, 66].map((h, i) => (
+          <rect key={i} className="da-bar" style={{ animationDelay: `${i * 0.12}s` }} x={268 + i * 29} y={338 - h} width="16" height={h} rx="4" fill="#dbe5f7" />
+        ))}
+        <path className="dm-fade" d="M276 322 L304 312 L333 316 L362 298 L391 302 L420 280 L449 284 L484 256 V338 H276 Z" fill="url(#dm-area)" />
+        <path className="da-draw" d="M276 322 L304 312 L333 316 L362 298 L391 302 L420 280 L449 284 L484 256" fill="none" stroke="#e7510c" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" pathLength="100" />
+        <circle className="da-pop" cx="484" cy="256" r="6" fill="#fff" stroke="#e7510c" strokeWidth="3" />
+      </g></g>
+
+      {/* "leads up" badge */}
+      <g transform="translate(470 146)"><g className="da-float" style={{ animationDelay: '-1.2s' }}>
+        <rect width="80" height="32" rx="16" fill="#18b47b" />
+        <path d="M16 21 l7 -9 l7 9" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+        <text x="52" y="21" className="dm-txt" textAnchor="middle">Leads</text>
+      </g></g>
+
+      {/* search bar being typed into, cursor clicking search */}
+      <g transform="translate(240 56)"><g className="da-float" style={{ animationDelay: '-2s' }}>
+        <rect width="236" height="44" rx="22" fill="#fff" stroke="#dbe5f7" strokeWidth="2" />
+        <circle cx="24" cy="21" r="8" fill="none" stroke="#002673" strokeWidth="3" /><path d="M30 27 l7 7" stroke="#002673" strokeWidth="3" strokeLinecap="round" />
+        <rect className="dm-type" x="46" y="17" width="122" height="10" rx="5" fill="#c9d6f2" />
+        <rect className="dm-caret" x="46" y="13" width="2.5" height="18" rx="1" fill="#e7510c" />
+        <circle className="dm-press" cx="212" cy="22" r="15" fill="#e7510c" />
+        <path d="M206 22 h11 m-4 -5 l5 5 l-5 5" fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+        <g transform="translate(216 30)"><g className="dm-click"><path d="M0 0 l12 28 l4 -11 l11 -4 z" fill="#002673" stroke="#fff" strokeWidth="2" /></g></g>
+      </g></g>
+
+      {/* pie chart */}
+      <g transform="translate(176 70)"><g className="dm-spin">
+        <circle r="26" fill="#fff" stroke="#e3e9f4" strokeWidth="2" />
+        <path d="M0 0 V-20 A20 20 0 0 1 19 6 Z" fill="#e7510c" />
+        <path d="M0 0 L19 6 A20 20 0 0 1 -12 16 Z" fill="#002673" />
+        <path d="M0 0 L-12 16 A20 20 0 0 1 0 -20 Z" fill="#c9d6f2" />
+      </g></g>
+
+      {/* marketer */}
+      <ellipse cx="148" cy="448" rx="80" ry="10" fill="#002673" opacity=".1" />
+      <rect x="122" y="350" width="18" height="90" rx="8" fill="#1d3f8f" /><rect x="150" y="350" width="18" height="90" rx="8" fill="#1d3f8f" />
+      <rect x="114" y="434" width="30" height="12" rx="6" fill="#2b1d16" /><rect x="148" y="434" width="30" height="12" rx="6" fill="#2b1d16" />
+      <g className="da-body">
+        <path d="M100 362 v-86 c0 -30 20 -50 45 -50 s45 20 45 50 v86 z" fill="#002673" />
+        <path d="M130 228 l15 20 l15 -20" fill="#fff" />
+        <circle cx="168" cy="292" r="6" fill="#e7510c" />
+        {/* free arm holding a phone */}
+        <path d="M108 262 C90 290 92 318 106 334" fill="none" stroke="#002673" strokeWidth="18" strokeLinecap="round" />
+        <rect x="98" y="318" width="18" height="30" rx="4" fill="#1d3f8f" /><rect x="101" y="322" width="12" height="20" rx="2" fill="#9fd7ff" />
+        <circle cx="106" cy="342" r="9" fill="#c98b62" />
+        {/* arm raising the megaphone */}
+        <g className="dm-shout">
+          <path d="M182 262 C204 254 218 236 226 214" fill="none" stroke="#002673" strokeWidth="18" strokeLinecap="round" />
+          <circle cx="228" cy="210" r="10" fill="#c98b62" />
+          <g transform="translate(232 204) rotate(-28)">
+            <rect x="-6" y="-6" width="14" height="12" rx="3" fill="#1d3f8f" />
+            <path d="M6 -9 L52 -28 L52 28 L6 9 Z" fill="#e7510c" />
+            <ellipse cx="52" cy="0" rx="7" ry="28" fill="#ff9a5c" /><ellipse cx="53" cy="0" rx="4" ry="20" fill="#c44309" />
+            {[0, 1, 2].map((i) => (
+              <path key={i} className="dm-ping" style={{ animationDelay: `${i * 0.45}s` }} d={`M${66 + i * 13} ${-16 - i * 8} Q${78 + i * 16} 0 ${66 + i * 13} ${16 + i * 8}`}
+                fill="none" stroke="#e7510c" strokeWidth="4" strokeLinecap="round" />
+            ))}
+          </g>
+        </g>
+        {/* head */}
+        <g className="da-head">
+          <rect x="135" y="204" width="20" height="24" rx="8" fill="#b97a52" />
+          <circle cx="145" cy="180" r="36" fill="#c98b62" />
+          <path d="M109 178 c-6 -36 20 -58 48 -54 c26 4 38 26 30 52 c-6 -16 -22 -26 -40 -26 c-16 0 -30 10 -38 28 z" fill="#2b1d16" />
+          <circle cx="108" cy="186" r="6" fill="#c98b62" />
+          <g className="da-blink"><circle cx="134" cy="182" r="4" fill="#2b1d16" /><circle cx="158" cy="182" r="4" fill="#2b1d16" /></g>
+          <path className="dm-mouth" d="M137 196 q9 13 18 0 z" fill="#2b1d16" />
+          <circle cx="126" cy="194" r="5" fill="#ff8a80" opacity=".5" /><circle cx="166" cy="194" r="5" fill="#ff8a80" opacity=".5" />
+        </g>
+      </g>
+
+      {/* heart reaction with hearts rising */}
+      <g transform="translate(58 112)">
+        <g className="da-float" style={{ animationDelay: '-.5s' }}>
+          <circle r="26" fill="#fff" stroke="#ffd0dc" strokeWidth="2" />
+          <Heart x={0} y={-2} s={1.1} />
+          <circle cx="19" cy="-19" r="9" fill="#e7510c" /><text x="19" y="-15.5" className="dm-txt dm-txt--sm" textAnchor="middle">+1</text>
+        </g>
+        {[[-10, 0], [8, 0.9], [-2, 1.8]].map(([x, d]) => <Heart key={d} x={x} y={-34} s={0.5} className="dm-rise" d={d} />)}
+      </g>
+
+      {/* chat bubble typing */}
+      <g transform="translate(52 248)"><g className="da-float-sm" style={{ animationDelay: '-1.6s' }}>
+        <path d="M-30 -18 h60 a12 12 0 0 1 12 12 v16 a12 12 0 0 1 -12 12 h-38 l-12 10 v-10 h-10 a12 12 0 0 1 -12 -12 v-16 a12 12 0 0 1 12 -12 z" fill="#002673" />
+        {[-14, 0, 14].map((x, i) => <circle key={x} className="dm-dot" style={{ animationDelay: `${i * 0.18}s` }} cx={x} cy="2" r="4" fill="#fff" />)}
+      </g></g>
+
+      {/* notification bell */}
+      <g transform="translate(46 384)"><g className="dm-bell">
+        <circle r="24" fill="#fff" stroke="#e3e9f4" strokeWidth="2" />
+        <path d="M-10 6 v-8 a10 10 0 0 1 20 0 v8 l4 4 h-28 z" fill="#ffc83d" /><circle cy="13" r="3.5" fill="#ffc83d" />
+        <circle cx="12" cy="-12" r="5" fill="#e7510c" />
+      </g></g>
+
+      {/* arrow hitting the target */}
+      <g transform="translate(470 428)">
+        <g className="dm-target">
+          <circle r="32" fill="#fff" stroke="#e3e9f4" strokeWidth="2" /><circle r="24" fill="#e7510c" /><circle r="16" fill="#fff" /><circle r="8" fill="#e7510c" />
+        </g>
+        <g className="dm-arrow">
+          <path d="M0 0 L-62 -34" stroke="#002673" strokeWidth="4" strokeLinecap="round" />
+          <path d="M0 0 l-13 -1 l6 -10 z" fill="#002673" />
+          <path d="M-62 -34 l-4 -12 l10 6 z M-62 -34 l-12 2 l8 6 z" fill="#ff9a5c" />
+        </g>
+      </g>
+
+      <Sparkle x={236} y={22} s={0.7} /><Sparkle x={540} y={300} s={0.8} d={0.8} c="#e7510c" /><Sparkle x={24} y={190} s={0.6} d={1.4} c="#7c5cff" /><Sparkle x={378} y={448} s={0.8} d={0.4} />
+    </svg>
+  );
+}
+
+const ARTS = { hero: HeroScene, marketing: MarketingScene, logo: LogoArt, card: CardArt, brochure: BrochureArt, package: PackageArt, profile: ProfileArt, audience: AudienceArt };
 export const DESIGN_ART_OPTIONS = [
-  ['', 'None'], ['hero', 'Designer at work (hero)'], ['logo', 'Logo being drawn'], ['card', 'Visiting card flip'], ['brochure', 'Brochure page turn'],
+  ['', 'None'], ['hero', 'Designer at work (hero)'], ['marketing', 'Marketer with megaphone (hero)'], ['logo', 'Logo being drawn'], ['card', 'Visiting card flip'], ['brochure', 'Brochure page turn'],
   ['package', 'Logo + card + brochure package'], ['profile', 'Company profile brochure'], ['audience', 'Small businesses'],
 ];
 

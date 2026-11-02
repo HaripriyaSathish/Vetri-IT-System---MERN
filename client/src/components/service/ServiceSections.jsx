@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { ArrowUpRight, ArrowRight, Check, X, Download, Plus, Send, Loader2, CheckCircle2, ChevronRight, ChevronDown, ExternalLink, CircleAlert, Lightbulb, Crown } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { ArrowUpRight, ArrowRight, Check, X, Download, Plus, Send, Loader2, CheckCircle2, ChevronLeft, ChevronRight, ChevronDown, ExternalLink, CircleAlert, Lightbulb, Crown, LayoutGrid, MousePointer2 } from 'lucide-react';
 import { Highlight, Media, Icon, Reveal, CountUp, SectionHead } from '../common/Common';
 import SmartLink from '../common/SmartLink';
 import { useSite } from '../../context/SiteContext';
@@ -69,10 +69,105 @@ const siteUrl = (link = '') => {
   if (!v) return '';
   return /^https?:\/\//i.test(v) ? v : `https://${v.replace(/^\/+/, '')}`;
 };
+/* ---------- Client carousel: the projects switched on in the admin + "View all projects" ---------- */
+function ClientCarousel({ c, items: list }) {
+  const n = list.length;
+  const allText = c.all_text || 'View All Our Projects';
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [touchX, setTouchX] = useState(null);
+  const go = (step) => setActive((a) => (a + step + n) % n);
+
+  useEffect(() => {
+    if (paused || n < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    const t = setInterval(() => setActive((a) => (a + 1) % n), 4200);
+    return () => clearInterval(t);
+  }, [paused, n]);
+
+  // position relative to the active card, wrapped so neighbours sit left/right of it
+  const offset = (i) => {
+    let o = i - active;
+    if (o > n / 2) o -= n;
+    if (o < -n / 2) o += n;
+    return o;
+  };
+
+  return (
+    <section className="section pcar-section" id="clients">
+      <span className="pcar__orb" aria-hidden="true" />
+      <div className="container">
+        <SectionHead c={c} />
+        <div className="pcar" role="region" aria-roledescription="carousel" aria-label={c.title || 'Our portfolio'}
+          onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}
+          onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}
+          onTouchStart={(e) => setTouchX(e.touches[0].clientX)}
+          onTouchEnd={(e) => {
+            if (touchX == null) return;
+            const dx = e.changedTouches[0].clientX - touchX;
+            if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
+            setTouchX(null);
+          }}>
+          <div className="pcar__stage">
+            {list.map((it, i) => {
+              const o = offset(i);
+              const href = siteUrl(it.link);
+              const ext = href ? { href, target: '_blank', rel: 'nofollow noopener' } : null;
+              return (
+                <article key={i} className={`pcar__card${o === 0 ? ' is-active' : ''}`} style={{ '--o': o, '--abs': Math.abs(o) }}
+                  aria-hidden={o !== 0} onClick={o !== 0 ? () => setActive(i) : undefined}>
+                  <div className="pcar__shot">
+                    <span className="pcar__bar" aria-hidden="true"><i /><i /><i /></span>
+                    <Media m={it.image} width={900} />
+                    <span className="pclients__shine" />
+                  </div>
+                  <div className="pcar__body">
+                    <div>
+                      {it.category && <span className="pill">{it.category}</span>}
+                      <h3>{it.name}</h3>
+                      {it.location && <span className="pcar__loc">{it.location}</span>}
+                    </div>
+                    {ext && o === 0 && <a className="pcar__visit" {...ext} aria-label={`Visit ${it.name} website`}><ExternalLink size={16} /></a>}
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+          {n > 1 && (
+            <div className="pcar__nav">
+              <button type="button" className="pcar__arrow" onClick={() => go(-1)} aria-label="Previous project"><ChevronLeft size={20} /></button>
+              <div className="pcar__dots">
+                {list.map((it, i) => (
+                  <button key={i} type="button" className={i === active ? 'on' : ''} onClick={() => setActive(i)} aria-label={`Show ${it.name}`} aria-current={i === active} />
+                ))}
+              </div>
+              <button type="button" className="pcar__arrow" onClick={() => go(1)} aria-label="Next project"><ChevronRight size={20} /></button>
+            </div>
+          )}
+        </div>
+        <Reveal className="pcar__cta">
+          <span className="pcar__hint" aria-hidden="true">{c.all_hint || 'Explore more of our work'}<ChevronDown size={15} /></span>
+          <span className="pcar__pulse" aria-hidden="true" /><span className="pcar__pulse pcar__pulse--2" aria-hidden="true" />
+          <MousePointer2 className="pcar__cursor" size={30} aria-hidden="true" />
+          <SmartLink to={c.all_link || '/projects#projects'} className="pcar__all" aria-label={allText}>
+            {[1, 2, 3, 4, 5, 6].map((k) => <i key={k} className={`pcar__spark pcar__spark--${k}`} aria-hidden="true" />)}
+            <span className="pcar__all-ic"><LayoutGrid size={18} /></span>
+            {/* letters wave one after another and catch a yellow highlight */}
+            <span className="pcar__all-txt" aria-hidden="true">
+              {[...allText].map((ch, i) => <span key={i} style={{ '--i': i }}>{ch === ' ' ? ' ' : ch}</span>)}
+            </span>
+            <span className="pcar__all-go"><ArrowRight size={18} /></span>
+          </SmartLink>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 /* ---------- Client / project showcase ---------- */
 export function ClientGrid({ c }) {
   const items = (c.items || []).filter((it) => !it.hidden); // switched off in the admin
   if (!items.length) return null;
+  if (c.layout === 'carousel') return <ClientCarousel c={c} items={items} />;
   return (
     <section className="section" id="clients">
       <div className="container">

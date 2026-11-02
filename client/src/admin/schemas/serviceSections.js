@@ -137,10 +137,21 @@ export const serviceSchemas = {
   stats: [{ tab: 'Stats', fields: [statsList()] }],
 
   clients: [
-    { tab: 'Heading', fields: heading() },
+    {
+      tab: 'Heading', fields: heading([
+        {
+          name: 'layout', label: 'Layout', type: 'select', half: true,
+          options: [['', 'Page default (carousel on Website Development)'], ['grid', 'Grid · every visible project'], ['carousel', 'Carousel · switched-on projects']],
+        },
+        { name: 'all_text', label: 'Carousel button text', type: 'text', half: true, placeholder: 'View All Our Projects' },
+        { name: 'all_link', label: 'Carousel button link', type: 'text', half: true, placeholder: '/projects#projects' },
+        { name: 'all_hint', label: 'Call-out above the button', type: 'text', half: true, placeholder: 'Explore more of our work' },
+      ]),
+    },
     {
       tab: 'Clients', fields: [{
         name: 'items', label: 'Client / project cards', type: 'list', itemLabel: 'Client', titleKey: 'name', hideable: true,
+        hint: 'Carousel layout: only the projects switched on (Visible) are shown, in this order. 4 works best.',
         fields: [
           { name: 'image', label: 'Screenshot', type: 'media' },
           { name: 'name', label: 'Name', type: 'text', half: true },

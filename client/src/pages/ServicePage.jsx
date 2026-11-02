@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 import api from '../lib/api';
 import { SERVICE_SECTION_TYPES } from '../lib/sectionTypes';
 import { Seo } from '../components/common/Common';
@@ -10,6 +10,7 @@ import { ProductShowcase, Ecosystem, SplitFeature } from '../components/service/
 import { SplitHero, Leaders, MissionVision } from '../components/service/AboutSections';
 import { ContactBlock, OfficeMap } from '../components/service/ContactSections';
 import { Portfolio, CaseStudies, CtaBand } from '../components/service/ProjectSections';
+import DigitalWork from '../components/service/DigitalWork';
 import ComingSoon from './ComingSoon';
 import '../styles/service.css';
 import '../styles/products.css';
@@ -18,6 +19,7 @@ import '../styles/about-motion.css';
 import '../styles/contact.css';
 import '../styles/design.css';
 import '../styles/projects.css';
+import '../styles/client-carousel.css';
 
 // section type -> component. Order & visibility come from the admin panel.
 const registry = {
@@ -26,6 +28,17 @@ const registry = {
   products: ProductShowcase, ecosystem: Ecosystem, split: SplitFeature, leaders: Leaders, mission: MissionVision,
   contact: ContactBlock, map: OfficeMap, offerings: Offerings,
   portfolio: Portfolio, casestudies: CaseStudies, ctaband: CtaBand,
+};
+
+// Per-page extras on top of the admin content: an animated cartoon hero (used when the admin hero
+// has no art of its own) and fixed sections inserted after a given section key
+const PAGE_EXTRAS = {
+  'website-development': { clientsLayout: 'carousel' },
+  'digital-marketing': {
+    heroArt: 'marketing',
+    heroArtAlt: 'Digital marketer promoting a business with SEO, search ads, social media and analytics',
+    after: { services: DigitalWork },
+  },
 };
 
 // Shared section-based page: About, Contact, Vetri Products and the Our Expertise pages
@@ -42,13 +55,23 @@ export default function ServicePage({ slug, title }) {
   if (error) return <ComingSoon title={title} />;
   if (!data) return <div className="page-state"><span className="loader" /></div>;
 
+  const extras = PAGE_EXTRAS[slug] || {};
   return (
     <div className={`service-page service-page--${slug}`}>
       <Seo page={data.page} />
       {data.sections.map(({ section_key, content }) => {
         const type = SERVICE_SECTION_TYPES[section_key];
-        const Section = type === 'hero' && content?.align === 'split' ? SplitHero : registry[type];
-        return Section ? <Section key={section_key} c={content || {}} data={data} page={data.page} /> : null;
+        let c = content || {};
+        if (type === 'hero' && extras.heroArt && !c.art) c = { ...c, align: 'split', art: extras.heroArt, art_alt: extras.heroArtAlt };
+        if (type === 'clients' && extras.clientsLayout && !c.layout) c = { ...c, layout: extras.clientsLayout };
+        const Section = type === 'hero' && c.align === 'split' ? SplitHero : registry[type];
+        const After = extras.after?.[section_key];
+        return (
+          <Fragment key={section_key}>
+            {Section && <Section c={c} data={data} page={data.page} />}
+            {After && <After />}
+          </Fragment>
+        );
       })}
     </div>
   );
