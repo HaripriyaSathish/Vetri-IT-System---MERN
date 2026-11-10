@@ -68,7 +68,7 @@ export default function MediaField({ value, onChange, accept = 'image/*' }) {
         ) : value?.url ? (
           isVideo(value) ? <video src={value.url} muted controls />
             : isPdf(value) ? <FileCard url={value.url} />
-            : <img src={mediaUrl(value.url)} alt={value.alt || ''} />
+            : <img src={mediaUrl(value.url)} alt={value.alt || ''} width="640" height="360" />
         ) : (
           <div className="adm-media__empty" onClick={() => input.current.click()}>
             {accept.includes('video') ? <Film size={30} /> : /pdf|zip/.test(accept) ? <FileText size={30} /> : <UploadCloud size={30} />}

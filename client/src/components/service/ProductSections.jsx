@@ -28,7 +28,7 @@ export function ProductShowcase({ c }) {
                 {p.image?.url && (
                   <figure className="vprod__screen tilt">
                     <div className="vprod__bar"><i /><i /><i /><span>{p.name}</span></div>
-                    <Media m={p.image} width={1000} />
+                    <Media m={p.image} width={1000} sizes="(max-width: 960px) 100vw, 620px" />
                   </figure>
                 )}
                 {p.video?.url && (
@@ -96,7 +96,7 @@ export function SplitFeature({ c }) {
             {c.button?.text && <SmartLink to={c.button.link} className="btn btn--primary btn--lg">{c.button.text}<ArrowUpRight size={18} /></SmartLink>}
           </div>
           <div className="vsplit__visual">
-            {c.image?.url ? <Media m={c.image} width={900} className="vsplit__img" /> : (
+            {c.image?.url ? <Media m={c.image} width={900} sizes="(max-width: 960px) 100vw, 620px" className="vsplit__img" /> : (
               <div className="vcode" aria-hidden="true">
                 <div className="vcode__bar"><i /><i /><i /><span>your-workflow.app</span></div>
                 <div className="vcode__body">

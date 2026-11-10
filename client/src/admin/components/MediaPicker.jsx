@@ -26,7 +26,7 @@ export default function MediaPicker({ onPick, onClose, type }) {
                       ? <><video src={m.url} muted /><PlayCircle className="adm-picker-item__play" /></>
                       : (m.resource_type === 'raw' || isFileUrl(m.url) || m.format === 'pdf')
                       ? <FileCard url={m.url} label={(m.format || 'file').toUpperCase()} asLink={false} />
-                      : <img src={mediaUrl(m.url)} alt={m.alt || ''} />}
+                      : <img src={mediaUrl(m.url)} alt={m.alt || ''} width="240" height="180" />}
                   </button>
                 ))}
               </div>

@@ -101,7 +101,7 @@ export default function MediaLibrary() {
                       ? <><video src={m.url} muted /><PlayCircle className="adm-picker-item__play" /></>
                       : (m.resource_type === 'raw' || isFileUrl(m.url) || m.format === 'pdf')
                       ? <FileCard url={m.url} label={(m.format || 'file').toUpperCase()} />
-                      : <img src={mediaUrl(m.url)} alt={m.alt || ''} loading="lazy" />}
+                      : <img src={mediaUrl(m.url)} alt={m.alt || ''} width="240" height="180" loading="lazy" />}
                     <div className="adm-media-card__tools">
                       <button className="adm-icon-btn" onClick={() => copy(m)} title="Copy URL">{copied === m.id ? <Check size={16} /> : <Copy size={16} />}</button>
                       <button className="adm-icon-btn adm-icon-btn--danger" onClick={() => remove(m)} title="Delete"><Trash2 size={16} /></button>

@@ -33,7 +33,9 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: var(--header-h); }
 body { margin: 0; font-family: var(--font-body); font-size: 15px; line-height: 1.65; color: var(--text); background: var(--white); -webkit-font-smoothing: antialiased; }
-img, video { max-width: 100%; display: block; }
+img, video { max-width: 100%; height: auto; display: block; }
+/* text for crawlers and screen readers only (e.g. anchor text of image / icon links) */
+.sr-only { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; cursor: pointer; }
 h1, h2, h3, h4 { font-family: var(--font-head); color: var(--navy); margin: 0; line-height: 1.2; }
@@ -81,6 +83,28 @@ p { margin: 0; }
 .btn--white:hover { transform: translateY(-2px); }
 .btn--glass { background: rgba(255, 255, 255, 0.12); color: #fff; border-color: rgba(255, 255, 255, 0.35); backdrop-filter: blur(8px); }
 .btn--glass:hover { background: rgba(255, 255, 255, 0.22); }
+/* Download Brochure (site theme): flowing navy gradient, orange icon chip, auto shine, orange pulse, bouncing icon */
+.btn--brochure {
+  color: #fff; border-color: rgba(255, 255, 255, 0.3); padding-left: 10px;
+  background: linear-gradient(110deg, var(--navy-900) 0%, var(--navy) 30%, var(--navy-700) 50%, var(--navy) 70%, var(--navy-900) 100%) 0 0 / 250% 100%;
+  animation: brochureFlow 4s ease-in-out infinite alternate, brochureGlow 2.6s ease-in-out infinite;
+}
+.btn--brochure::after { animation: brochureShine 3.4s ease-in-out infinite; }
+/* never squeeze below its label in a row of package buttons: the other button wraps to the next line instead */
+.pprice__actions .btn--brochure { min-width: max-content; }
+.btn--brochure:hover { color: #fff; transform: translateY(-2px); background-image: linear-gradient(110deg, var(--orange-600) 0%, var(--orange) 50%, var(--orange-600) 100%); }
+/* on the dark navy brochure / enquiry panels: orange flow so it stands out */
+:is(.pbroch, .penq) .btn--brochure { background-image: linear-gradient(110deg, var(--orange-600) 0%, var(--orange) 30%, #f26a24 50%, var(--orange) 70%, var(--orange-600) 100%); }
+:is(.pbroch, .penq) .btn--brochure:hover { background-image: linear-gradient(110deg, #fff 0%, #fff 100%); color: var(--navy); }
+.btn--brochure__ic { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 9px; background: var(--orange); color: #fff; flex-shrink: 0; transition: background 0.3s, color 0.3s; }
+:is(.pbroch, .penq) .btn--brochure__ic, .btn--brochure:hover .btn--brochure__ic { background: #fff; color: var(--orange); }
+:is(.pbroch, .penq) .btn--brochure:hover .btn--brochure__ic { background: var(--orange); color: #fff; }
+.btn--brochure__ic svg { animation: brochureDrop 1.4s ease-in-out infinite; }
+@keyframes brochureFlow { to { background-position: 100% 0; } }
+@keyframes brochureGlow { 0%, 100% { box-shadow: 0 12px 26px -12px rgba(0, 38, 115, 0.7), 0 0 0 0 rgba(231, 81, 12, 0.45); } 50% { box-shadow: 0 12px 26px -12px rgba(0, 38, 115, 0.7), 0 0 0 7px rgba(231, 81, 12, 0); } }
+@keyframes brochureShine { 0%, 60% { transform: translateX(-120%) skewX(-20deg); } 100% { transform: translateX(120%) skewX(-20deg); } }
+@keyframes brochureDrop { 0%, 100% { transform: translateY(-2px); } 45% { transform: translateY(3px); } 60% { transform: translateY(1px); } }
+@media (prefers-reduced-motion: reduce) { .btn--brochure, .btn--brochure::after, .btn--brochure__ic svg { animation: none; } }
 .btn--outline { border-color: var(--border); color: var(--navy); background: #fff; }
 .btn:disabled { opacity: 0.7; pointer-events: none; }
 
@@ -376,6 +400,9 @@ p { margin: 0; }
 /* ---------- Page states ---------- */
 .page-state { min-height: 60vh; display: grid; place-items: center; color: var(--muted); }
 .page-state--tall { min-height: 70vh; }
+/* while a page's content loads: fill the screen so the footer starts below the fold and doesn't
+   jump down when the content arrives (homepage CLS, Lighthouse culprit ".footer") */
+.page-state--loading { min-height: 100vh; min-height: 100svh; }
 .page-state__title { font-size: 36px; font-weight: 800; margin-bottom: 10px; }
 .loader { width: 44px; height: 44px; border-radius: 50%; border: 4px solid var(--blue-50); border-top-color: var(--orange); animation: spin 0.9s linear infinite; }
 

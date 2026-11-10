@@ -1,7 +1,7 @@
 // Default content for the Explore VIS (home) page, taken from the SEO content document.
 // Images, videos and brochures are served from server/media (/media/...).
 import pool from '../config/db.js';
-import { servicePages, servicePageMeta } from './seedServices.js';
+import { servicePages, servicePageMeta, GRAPHIC_DESIGN_FAQS } from './seedServices.js';
 
 const LIVE = '/media';
 const img = (path, alt = '') => ({ url: `${LIVE}/${path}`, public_id: '', type: 'image', alt });
@@ -13,7 +13,7 @@ export const siteSettings = {
   company_name: 'Vetri IT Systems Private Limited',
   short_name: 'Vetri IT Systems',
   tagline: 'DIGITAL EXCELLENCE',
-  logo: img('branding/SB_Interior_LLC_-_Login.png', 'Vetri IT Systems Private Limited logo'),
+  logo: img('branding/vetri-it-systems-logo.png', 'Vetri IT Systems Private Limited logo'),
   header_button_text: 'Get in Touch',
   header_button_link: '/contact',
   phone: PHONE,
@@ -55,8 +55,8 @@ export const homeSections = [
     key: 'hero', label: 'Hero Banner',
     content: {
       eyebrow: 'FULL VIDEO DEMONSTRATIONS AVAILABLE',
-      title: 'Smart IT Solutions to Power Your Business Growth. Watch Them Work.',
-      highlight: 'Business Growth.',
+      title: 'Smart IT Solutions to Power Your Business Growth',
+      highlight: 'Business Growth',
       description: 'Vetri IT Systems is an IT solutions company in Tamil Nadu, helping businesses grow with custom websites, mobile apps, business software and digital marketing services. Explore our solutions through live video demos and see how we bring ideas to life.',
       tags: ['Working Live Demos', 'Transparent Agile Code', 'Rapid Deployment'],
       stats: [
@@ -297,6 +297,41 @@ const upgradeAboutCards = async () => {
   console.log('🌱 Home About cards upgraded to icons');
 };
 
+// The logo file was renamed for SEO: point the saved site settings and the Media Library row at the new
+// name (runs on every boot, does nothing once no old URL is left)
+const OLD_LOGO = '/media/branding/SB_Interior_LLC_-_Login.png';
+const NEW_LOGO = '/media/branding/vetri-it-systems-logo.png';
+const renameLogo = async () => {
+  const [[row]] = await pool.query("SELECT value FROM settings WHERE setting_key = 'site'");
+  const value = typeof row?.value === 'string' ? row.value : JSON.stringify(row?.value ?? '');
+  if (value.includes(OLD_LOGO))
+    await pool.query("UPDATE settings SET value = ? WHERE setting_key = 'site'", [value.split(OLD_LOGO).join(NEW_LOGO)]);
+  const [[media]] = await pool.query('SELECT id FROM media WHERE url = ?', [OLD_LOGO]);
+  if (!media) return;
+  const [[taken]] = await pool.query('SELECT id FROM media WHERE url = ?', [NEW_LOGO]);
+  if (taken) await pool.query('DELETE FROM media WHERE id = ?', [media.id]);
+  else await pool.query('UPDATE media SET url = ?, public_id = ?, original_name = ? WHERE id = ?',
+    [NEW_LOGO, 'branding/vetri-it-systems-logo.png', 'vetri-it-systems-logo.png', media.id]);
+  console.log('🖼️  Logo renamed to vetri-it-systems-logo.png');
+};
+
+// Graphic Design FAQs were expanded from 8 to 12 to match the page's FAQ schema. Swap them in once,
+// and only while the page still has the original 8 untouched (FAQs edited in the admin are kept).
+const OLD_GRAPHIC_FAQ_QUESTIONS = [
+  'What design services does Vetri IT Systems offer?', 'How much does the design package cost?',
+  'What is included in the logo design service?', 'Do you provide professional visiting card design?',
+  'What brochure design do you provide?', 'Do you offer brochure design and printing?',
+  'Can I add more brochure pages?', 'What if I need changes after final approval?',
+];
+const upgradeGraphicDesignFaqs = async () => {
+  const [[row]] = await pool.query("SELECT content FROM sections WHERE page_slug = 'graphic-designing' AND section_key = 'faq'");
+  const content = typeof row?.content === 'string' ? JSON.parse(row.content) : row?.content;
+  if ((content?.items || []).map((i) => i.question).join('|') !== OLD_GRAPHIC_FAQ_QUESTIONS.join('|')) return;
+  content.items = GRAPHIC_DESIGN_FAQS;
+  await pool.query("UPDATE sections SET content = ? WHERE page_slug = 'graphic-designing' AND section_key = 'faq'", [JSON.stringify(content)]);
+  console.log('🌱 Graphic Design FAQs updated to 12 questions');
+};
+
 export const seedIfEmpty = async ({ force = false } = {}) => {
   if (force) {
     await pool.query("DELETE FROM sections WHERE page_slug = 'home'");
@@ -319,6 +354,7 @@ export const seedIfEmpty = async ({ force = false } = {}) => {
     console.log('🌱 Home page sections seeded');
   }
   await upgradeAboutCards();
+  await renameLogo();
   if (await isEmpty('services')) await insertMany('services', services, ['image']);
   if (await isEmpty('solutions')) await insertMany('solutions', solutions, ['features', 'stats', 'image']);
   // Graphic Designing: dropdown item only (added once, together with its page)
@@ -333,6 +369,7 @@ export const seedIfEmpty = async ({ force = false } = {}) => {
   for (const [slug, icon] of Object.entries(navIcons))
     await pool.query('UPDATE services SET nav_icon = ? WHERE slug = ? AND nav_icon IS NULL', [icon, slug]);
   await seedServicePages({ force });
+  await upgradeGraphicDesignFaqs();
 };
 
 // Our Expertise pages: each page is seeded only while it has no sections (or with --force)

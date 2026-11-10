@@ -1,6 +1,10 @@
-import { useState } from 'react';
-import { Plus, Trash2, ChevronUp, ChevronDown, X, GripVertical } from 'lucide-react';
-import MediaField from './MediaField';
+import { useRef, useState } from 'react';
+import { Plus, Trash2, ChevronUp, ChevronDown, X, GripVertical, FolderOpen, UploadCloud, Loader2, FileText } from 'lucide-react';
+import MediaField, { uploadFile } from './MediaField';
+import MediaPicker from './MediaPicker';
+import { errMsg } from '../../lib/api';
+import { isFileUrl, mediaUrl } from '../../lib/media';
+import { usePopup } from '../context/PopupContext';
 import IconPicker from './IconPicker';
 
 /* ---------- Single field ---------- */
@@ -33,6 +37,8 @@ export function Field({ field: f, value, onChange }) {
       );
     case 'media':
       return <div className={cls}>{label}<MediaField value={value} onChange={onChange} accept={f.accept} />{hint}</div>;
+    case 'filelink':
+      return <div className={cls}>{label}<FileLink value={value} onChange={onChange} placeholder={f.placeholder} accept={f.accept} />{hint}</div>;
     case 'icon':
       return <div className={cls}>{label}<IconPicker value={value} onChange={onChange} /></div>;
     case 'list':
@@ -58,6 +64,34 @@ export function FieldGrid({ fields, values, onChange }) {
       {fields.map((f) => (
         <Field key={f.name} field={f} value={values?.[f.name]} onChange={(v) => onChange({ ...values, [f.name]: v })} />
       ))}
+    </div>
+  );
+}
+
+/* ---------- Link that can also be a media-library file (e.g. a brochure PDF) ---------- */
+// Stores a plain URL string, so typed links (/contact, https://...) keep working
+function FileLink({ value, onChange, placeholder, accept = 'application/pdf,image/*,.zip' }) {
+  const { notify } = usePopup();
+  const input = useRef();
+  const [picker, setPicker] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const onFile = async (file) => {
+    if (!file) return;
+    setBusy(true);
+    try { onChange((await uploadFile(file)).url); } catch (err) { notify.error(errMsg(err), 'Upload failed'); } finally { setBusy(false); input.current.value = ''; }
+  };
+  return (
+    <div className="adm-filelink">
+      <input value={value ?? ''} placeholder={placeholder || 'Pick from the library or type a link'} onChange={(e) => onChange(e.target.value)} />
+      <div className="adm-filelink__btns">
+        <button type="button" className="adm-btn adm-btn--soft adm-btn--sm" onClick={() => setPicker(true)}><FolderOpen size={15} />Library</button>
+        <button type="button" className="adm-btn adm-btn--soft adm-btn--sm" onClick={() => input.current.click()} disabled={busy}>
+          {busy ? <Loader2 className="adm-spin" size={15} /> : <UploadCloud size={15} />}Upload
+        </button>
+        {value && isFileUrl(value) && <a className="adm-btn adm-btn--ghost adm-btn--sm" href={mediaUrl(value)} target="_blank" rel="noreferrer"><FileText size={15} />Open</a>}
+      </div>
+      <input ref={input} type="file" accept={accept} hidden onChange={(e) => onFile(e.target.files[0])} />
+      {picker && <MediaPicker onClose={() => setPicker(false)} onPick={(m) => { onChange(m.url); setPicker(false); }} />}
     </div>
   );
 }

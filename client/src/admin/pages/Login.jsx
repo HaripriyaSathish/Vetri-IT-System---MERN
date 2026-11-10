@@ -6,7 +6,7 @@ import api, { errMsg } from '../../lib/api';
 import { mediaUrl } from '../../lib/media';
 import LoginIllustration from '../components/LoginIllustration';
 
-const LOGO = '/media/branding/SB_Interior_LLC_-_Login.png';
+const LOGO = '/media/branding/vetri-it-systems-logo.png';
 const LIVE = '/media';
 const fallback = [`${LIVE}/sections/herobanner.png`, `${LIVE}/sections/aboutimg.png`, `${LIVE}/team.png`, `${LIVE}/office.png`];
 
@@ -57,7 +57,7 @@ export default function Login() {
         {/* Left: brand + image collage */}
         <section className="adm-login__brand">
           <div className="adm-login__head">
-            <img src={LOGO} alt="Vetri IT Systems" className="adm-login__logo" />
+            <img src={LOGO} alt="Vetri IT Systems" className="adm-login__logo" width="70" height="70" />
             <div>
               <span className="adm-login__chip"><Sparkles size={13} />Admin Console</span>
               <h1>Vetri IT <span>Systems</span></h1>

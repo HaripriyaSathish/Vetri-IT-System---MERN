@@ -1,6 +1,13 @@
 import pool from '../config/db.js';
 import { asyncHandler, httpError } from '../utils/helpers.js';
 import { sendEnquiryMail, sendEnquiryConfirmation } from '../utils/sendEmail.js';
+import { recordVisit } from '../utils/visitors.js';
+
+// Website visitor count (one call per page view from SiteLayout); never fails the page
+export const trackVisit = asyncHandler(async (req, res) => {
+  await recordVisit({ vid: req.body?.vid, path: req.body?.path, ua: req.get('user-agent') }).catch((err) => console.error('visit not recorded:', err.message));
+  res.status(204).end();
+});
 
 const active = async (table, where = '', params = []) =>
   (await pool.query(`SELECT * FROM ${table} WHERE is_active = 1 ${where} ORDER BY sort_order, id`, params))[0];

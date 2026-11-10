@@ -30,7 +30,7 @@ export default function Footer() {
         <div className="footer__container footer__grid">
           <div className="footer__company">
             <div className="footer__brand">
-              <span className="footer__logo"><Media m={s.logo} width={120} /></span>
+              <span className="footer__logo"><Media m={s.logo} width={120} height={120} sizes="58px" /></span>
               <div className="footer__brand-text">
                 <strong>{s.company_name}</strong>
                 <span>{s.tagline}</span>

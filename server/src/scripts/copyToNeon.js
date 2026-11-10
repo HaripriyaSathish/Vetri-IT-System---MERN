@@ -12,6 +12,7 @@ import mysql from 'mysql2/promise';
 import '../config/env.js';
 import { urlToPath } from '../config/storage.js';
 
+// visitor_days / page_view_days are left out on purpose: the live site's visitor counts are kept
 const TABLES = ['admins', 'settings', 'pages', 'sections', 'services', 'solutions', 'enquiries', 'media', 'media_chunks'];
 const NO_ID = new Set(['settings', 'media_chunks']);
 

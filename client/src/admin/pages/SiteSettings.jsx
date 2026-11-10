@@ -20,7 +20,7 @@ const tabs = [
     tab: 'Contact', fields: [
       { name: 'phone', label: 'Phone', type: 'text', half: true },
       { name: 'whatsapp', label: 'WhatsApp number', type: 'text', half: true, hint: 'With country code, digits only e.g. 918438781327' },
-      { name: 'email', label: 'Email', type: 'text' },
+      { name: 'email', label: 'Official email', type: 'text', placeholder: 'e.g. info@yourcompany.com', hint: 'Shown in the website footer as soon as you save it. Leave empty to hide it.' },
       { name: 'address', label: 'Address', type: 'textarea', rows: 3, hint: 'Keep it exactly as in the Google Business Profile' },
       { name: 'map_link', label: 'Google Maps link', type: 'text' },
     ],

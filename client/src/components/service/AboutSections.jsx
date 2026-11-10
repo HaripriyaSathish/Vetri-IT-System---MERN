@@ -62,7 +62,7 @@ export function Leaders({ c }) {
             <Reveal key={p.name} as="article" className="vlead__card tilt">
               <div className="vlead__avatar">
                 <span className="vlead__ring" />
-                {p.photo?.url ? <Media m={p.photo} width={300} /> : <span className="vlead__initials">{initials(p.name)}</span>}
+                {p.photo?.url ? <Media m={p.photo} width={300} height={300} /> : <span className="vlead__initials">{initials(p.name)}</span>}
               </div>
               <h3>{p.name}</h3>
               <span className="vlead__role">{p.role}</span>

@@ -1,0 +1,23 @@
+# Vetri IT Systems Private Limited
+
+> Vetri IT Systems is an IT solutions company based in Surandai, Tamil Nadu, offering website development, mobile app development, custom software, digital marketing and graphic design for businesses.
+
+## About
+- [Home](https://vetriitsystems.com/): Official website of Vetri IT Systems Private Limited.
+- [About](https://vetriitsystems.com/about): Company background, services and approach.
+
+## Our Services
+- [Website Development](https://vetriitsystems.com/website-development): Responsive business websites and e-commerce websites.
+- [Mobile App Development](https://vetriitsystems.com/app-development): Custom Android apps for businesses, including e-commerce apps and Google Play deployment support.
+- [Software Development](https://vetriitsystems.com/software-development): Custom software, GST billing software, workflow tools and AI solutions.
+- [Digital Marketing](https://vetriitsystems.com/digital-marketing): SEO, social media marketing, Google Ads, content marketing and branding.
+- [Graphic Design Services](https://vetriitsystems.com/graphic-design-services): Logo design, visiting card design and brochure design.
+
+## Products
+- [Vetri Products](https://vetriitsystems.com/solutions): Vetri Bills (billing and GST invoices), VTMS (training management) and Vetri Files (PDF and document tools).
+
+## Projects
+- [Our Projects](https://vetriitsystems.com/projects): Websites, mobile apps, custom software and digital projects delivered for clients.
+
+## Contact
+- [Contact](https://vetriitsystems.com/contact): Project enquiries by phone, WhatsApp or form. Office in Surandai, Tamil Nadu. Open Monday to Saturday, 10:00 AM to 6:00 PM IST.

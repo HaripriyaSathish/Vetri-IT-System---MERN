@@ -39,7 +39,7 @@ export default function Header() {
     <header className={`header${scrolled ? ' header--scrolled' : ''}`}>
       <div className="container header__inner">
         <Link to="/" className="header__logo" aria-label="Vetri IT Systems home">
-          <Media m={s.logo} width={200} loading="eager" />
+          <Media m={s.logo} width={200} height={200} sizes="70px" loading="eager" />
         </Link>
 
         <nav className={`nav${open ? ' nav--open' : ''}`} onClick={closeOnLink}>

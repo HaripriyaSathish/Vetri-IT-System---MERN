@@ -10,7 +10,7 @@ import WhyChoose from '../components/home/WhyChoose';
 import Process from '../components/home/Process';
 import Team from '../components/home/Team';
 import Cta from '../components/home/Cta';
-import { IconCards } from '../components/service/ServiceSections';
+import { IconCards } from '../components/service/IconCards';
 
 // section_key (from MySQL) -> component. Order & visibility come from the admin panel.
 const registry = {
@@ -27,7 +27,7 @@ export default function Home() {
   }, []);
 
   if (error) return <div className="page-state">Unable to load the page. Please try again shortly.</div>;
-  if (!data) return <div className="page-state"><span className="loader" /></div>;
+  if (!data) return <div className="page-state page-state--loading"><span className="loader" /></div>;
 
   return (
     <>

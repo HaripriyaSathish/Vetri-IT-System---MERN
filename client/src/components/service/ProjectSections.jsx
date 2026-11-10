@@ -41,17 +41,23 @@ export function ScreenShowcase({ screens = [] }) {
     return () => clearInterval(t);
   }, [list.length]);
   if (!list.length) return null;
-  const phone = list[(i + 1) % list.length];
+  // phone shows the same project as the laptop: its mobile capture, or the top of the desktop one
+  const cur = list[i];
+  const phoneImg = cur.mobile_image?.url ? cur.mobile_image : cur.image;
   return (
     <div className="pshow" aria-hidden="true">
       <span className="pshow__orb" /><span className="pshow__ring" />
       <div className="pshow__laptop">
         <div className="pshow__screen">
-          {list.map((s, n) => <Media key={s.image.url} m={s.image} width={900} loading="eager" className={n === i ? 'on' : ''} />)}
+          {list.map((s, n) => <Media key={s.image.url} m={s.image} width={900} height={506} loading="eager" className={n === i ? 'on' : ''} />)}
         </div>
         <span className="pshow__base" />
       </div>
-      <div className="pshow__phone"><div className="pshow__phone-screen"><Media key={phone.image.url} m={phone.image} width={360} loading="eager" /></div></div>
+      <div className="pshow__phone">
+        <div className={`pshow__phone-screen${cur.mobile_image?.url ? '' : ' is-desktop'}`}>
+          <Media key={phoneImg.url} m={phoneImg} width={360} height={780} loading="eager" />
+        </div>
+      </div>
       <span className="pshow__badge" key={list[i].name}><i />{list[i].name}</span>
       <span className="pshow__dots">{list.map((s, n) => <i key={s.image.url} className={n === i ? 'on' : ''} />)}</span>
     </div>
@@ -67,6 +73,9 @@ const DEFAULT_CATEGORIES = [
   { icon: 'Smartphone', label: 'App Development', match_tags: ['App Development'] },
   { icon: 'Code2', label: 'Software Development', match_tags: ['Software Development', 'AI Chatbot', 'AI Assistant'] },
 ];
+// projects that are only design work (a logo / card / brochure image, not a site screenshot): show the whole image
+const DESIGN_TAGS = new Set(['logo design', 'business card', 'brochure design', 'graphic design']);
+const isDesignOnly = (it) => it.tags?.length > 0 && it.tags.every((t) => DESIGN_TAGS.has(String(t).trim().toLowerCase()));
 const inCategory = (it, cat) => {
   if (!cat) return true;
   const wanted = new Set([cat.label, ...(cat.match_tags || [])].map((t) => t.trim().toLowerCase()));
@@ -139,8 +148,8 @@ export function Portfolio({ c, data }) {
               const hasCase = it.case_study && caseNames.has(it.case_study);
               return (
                 <article key={`${it.name}-${n}`} className="proj__card" style={{ '--i': Math.min(n, 12) }}>
-                  <div className="proj__shot">
-                    {it.image?.url ? <Media m={it.image} width={640} /> : <ShotPlaceholder name={it.name} />}
+                  <div className={`proj__shot${isDesignOnly(it) ? ' proj__shot--logo' : ''}`}>
+                    {it.image?.url ? <Media m={it.image} width={640} height={320} /> : <ShotPlaceholder name={it.name} />}
                     {it.industry && <span className="proj__industry">{it.industry}</span>}
                   </div>
                   <div className="proj__body">
@@ -203,7 +212,7 @@ function CaseModal({ item, onClose }) {
           {item.industry && <span className="pmodal__chip"><Icon name={item.industry_icon || 'Briefcase'} size={16} />{item.industry}</span>}
         </div>
         <div className="pmodal__device">
-          <div className="pmodal__screen">{item.image?.url ? <Media m={item.image} width={1100} /> : <ShotPlaceholder name={item.name} />}</div>
+          <div className="pmodal__screen">{item.image?.url ? <Media m={item.image} width={1100} height={550} /> : <ShotPlaceholder name={item.name} />}</div>
           <span className="pmodal__base" />
         </div>
         <div className="pmodal__cols">
@@ -310,7 +319,7 @@ export function CaseStudies({ c }) {
               <div className="pcase__visual">
                 <div className="pcase__frame">
                   <span className="pcase__bar"><i /><i /><i /></span>
-                  <div className="pcase__screen">{it.image?.url ? <Media m={it.image} width={760} /> : <ShotPlaceholder name={it.name} />}</div>
+                  <div className="pcase__screen">{it.image?.url ? <Media m={it.image} width={760} height={380} /> : <ShotPlaceholder name={it.name} />}</div>
                 </div>
                 {it.industry && <span className="pcase__chip"><Icon name={it.industry_icon || 'Briefcase'} size={14} />{it.industry}</span>}
               </div>

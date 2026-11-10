@@ -14,10 +14,14 @@ export default function Services({ c, data }) {
       <div className="container">
         <SectionHead c={c} />
         <div className="services stagger">
-          {services.map((s) => (
+          {services.map((s) => {
+            // the image and arrow links carry this as real (visually hidden) text, so their anchor text isn't empty
+            const anchor = s.link_title || `${s.title} services`;
+            return (
             <Reveal key={s.id} className="service-card tilt">
               <SmartLink to={s.link} title={s.link_title} className="service-card__media">
-                {s.image?.url ? <Media m={s.image} width={800} /> : (
+                <span className="sr-only">{anchor}</span>
+                {s.image?.url ? <Media m={s.image} width={800} sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 620px" /> : (
                   <span className="service-card__art"><DesignArt name={ART[s.slug] || 'hero'} label={s.title} /></span>
                 )}
                 {s.badge && <span className="service-card__badge"><i />{s.badge}</span>}
@@ -31,14 +35,15 @@ export default function Services({ c, data }) {
               <div className="service-card__body">
                 <div className="service-card__title">
                   <h3><SmartLink to={s.link} title={s.link_title}>{s.title}</SmartLink></h3>
-                  <SmartLink to={s.link} title={s.link_title} className="round-btn" aria-label={s.link_title}>
-                    <ArrowUpRight size={18} />
+                  <SmartLink to={s.link} title={s.link_title} className="round-btn">
+                    <ArrowUpRight size={18} aria-hidden="true" /><span className="sr-only">{anchor}</span>
                   </SmartLink>
                 </div>
                 <p>{s.description}</p>
               </div>
             </Reveal>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

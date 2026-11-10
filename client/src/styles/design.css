@@ -156,6 +156,11 @@
 .pchips-section--art:nth-of-type(even) .pchips__split { grid-template-columns: 0.8fr 1.2fr; }
 .pchips-section--art:nth-of-type(even) .pchips__art { order: -1; }
 
+/* ---------- Logo sample cards: same display as logo projects on Our Projects (.proj__shot--logo) ---------- */
+.service-page--graphic-designing .pclients__media { padding: 0; background: radial-gradient(circle at 30% 0%, #fff, #eef3fc 75%); }
+.service-page--graphic-designing .pclients__media img { inset: 14px; width: calc(100% - 28px); height: calc(100% - 28px); filter: none; transition: transform 1.6s var(--ease); }
+.service-page--graphic-designing .pclients__card:hover .pclients__media img { transform: scale(1.04); }
+
 /* ---------- Package card with art ---------- */
 .pprice__card--art .pprice__info { position: relative; }
 .pprice__art { position: absolute; top: 16px; right: 10px; width: 170px; pointer-events: none; }

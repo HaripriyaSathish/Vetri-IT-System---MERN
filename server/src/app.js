@@ -4,15 +4,19 @@ import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
 import morgan from 'morgan';
+import compression from 'compression';
 import { publicRoutes, authRoutes, adminRoutes } from './routes/index.js';
 import { notFound, errorHandler } from './middleware/errorHandler.js';
 import { MEDIA_DIR, MEDIA_URL } from './config/storage.js';
 import { restoreFromDatabase } from './utils/mediaStore.js';
 import { resizeImage } from './middleware/resize.js';
+import { seoHtml } from './middleware/seoHtml.js';
 
 const app = express();
 app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' }, contentSecurityPolicy: false }));
 app.use(cors({ origin: process.env.CLIENT_URL?.split(',') || '*' }));
+// gzip HTML/CSS/JS/JSON (a CDN in front may re-compress with Brotli; images and PDFs are skipped)
+app.use(compression());
 app.use(express.json({ limit: '2mb' }));
 app.use(morgan('dev'));
 
@@ -34,7 +38,8 @@ app.use('/api/admin', adminRoutes);
 const CLIENT_DIST = path.resolve(MEDIA_DIR, '../../client/dist');
 if (fs.existsSync(CLIENT_DIST)) {
   app.use(express.static(CLIENT_DIST, { index: false, maxAge: '7d' }));
-  app.get(/^\/(?!api\/|media\/).*/, (req, res) => res.sendFile(path.join(CLIENT_DIST, 'index.html')));
+  // each page's title, meta description and H1 are in the HTML itself (middleware/seoHtml.js)
+  app.get(/^\/(?!api\/|media\/).*/, seoHtml(path.join(CLIENT_DIST, 'index.html')));
 }
 
 app.use(notFound);

@@ -13,7 +13,23 @@ const STATS = {
   ],
 };
 
-const BUDGETS = ['Below ₹5,000', '₹5,000 – ₹15,000', '₹15,000 – ₹50,000', 'Above ₹50,000'];
+// Graphic Design FAQs: same 12 questions as the page's FAQPage schema (client/src/lib/schemaMarkup.js)
+export const GRAPHIC_DESIGN_FAQS = [
+  { question: 'What design services does Vetri IT Systems offer?', answer: 'Our current package includes custom logo design, front-and-back visiting card design and a four-page A5 brochure design.' },
+  { question: 'How much does the design package cost?', answer: 'The complete package costs ₹2,000. It includes one customized logo, one front-and-back business visiting card design, and one four-page A5 brochure design.' },
+  { question: 'What is included in the logo design service?', answer: 'One customized logo design tailored to your business identity, with final files provided in PDF and JPG formats.' },
+  { question: 'Do you provide professional visiting card design?', answer: 'Yes. The package includes one business visiting card design with front and back layouts, your business details and styling coordinated with your logo and brand colours.' },
+  { question: 'What brochure format do you design?', answer: 'The package includes one customized A5 brochure design with four pages, business information and service highlights. Extra pages are ₹250 per page.' },
+  { question: 'What file formats will I receive?', answer: 'Final files for the logo, visiting card and brochure are provided in PDF and JPG formats.' },
+  { question: 'What information do I need to provide?', answer: 'Your business name, contact details, brochure content, any images you want to use and your preferred brand colours. Delivery starts once everything is received.' },
+  { question: 'How much does brochure design cost?', answer: 'The complete package costs ₹2,000. It includes one customized logo, one front-and-back business visiting card design and one four-page A5 brochure design.' },
+  { question: 'Do you offer brochure design and printing?', answer: 'We provide the design. Printing charges are not included in the package.' },
+  { question: 'Can I add more brochure pages?', answer: 'Yes. Additional brochure pages cost ₹250 per page.' },
+  { question: 'How long does delivery take?', answer: 'Delivery is within seven working days after all required business details, content and images are received.' },
+  { question: 'What if I need changes after final approval?', answer: 'Changes after final approval are charged separately.' },
+];
+
+const BUDGETS =['Below ₹5,000', '₹5,000 – ₹15,000', '₹15,000 – ₹50,000', 'Above ₹50,000'];
 
 const JOURNEY = {
   title: 'How We Work',
@@ -104,7 +120,7 @@ export const servicePageMeta = {
     meta_description: 'Contact Vetri IT Systems in Surandai, Tenkasi, for website, mobile app, software development and digital marketing services. Call 8438781327 for a free estimate.',
   },
   about: {
-    meta_title: 'About Vetri IT Systems | IT Solutions Company in Surandai, Tamil Nadu',
+    meta_title: 'About Vetri IT Systems | IT Solutions Company in Surandai',
     meta_description: 'Vetri IT Systems is an IT solutions company in Tenkasi, Tamil Nadu, building websites, mobile apps, custom software and Digital Marketing Services for growing businesses.',
   },
   projects: {
@@ -686,7 +702,7 @@ export const servicePages = {
             name: 'Logo, Visiting Card & Brochure Design Package', price: '₹2,000', price_note: 'Package Price',
             features: ['1 customized logo design', '1 business visiting card design (front and back)', '1 A5 brochure design (4 pages)', 'Final files in PDF and JPG formats'],
             note: 'Additional charges: Extra brochure pages – ₹250 per page. Changes after final approval are charged separately. Printing charges are not included.',
-            secondary_text: 'Download Brochure', secondary_link: '/media/brochures/graphic-design-brochure.png',
+            secondary_text: 'Download Graphic Design Brochure', secondary_link: '/media/brochures/graphic-design-brochure.png',
             button_text: 'Get This Package', button_link: '#enquiry', featured: true,
             art: 'package', art_alt: 'Logo, visiting card and brochure design package',
           },
@@ -699,7 +715,7 @@ export const servicePages = {
       content: {
         title: 'Download Graphic Designing Brochure', highlight: 'Designing Brochure',
         description: 'Explore our graphic designing services, capabilities and solutions in our company brochure.',
-        button_text: 'Download Brochure', link: '', files: BROCHURE_FILES['graphic-designing'],
+        button_text: 'Download Graphic Design Brochure', link: '', files: BROCHURE_FILES['graphic-designing'],
         book_label: 'VIS', book_title: 'Graphic Designing', book_caption: 'COMPANY BROCHURE',
       },
     },
@@ -768,16 +784,7 @@ export const servicePages = {
       key: 'faq', label: 'Frequently Asked Questions',
       content: {
         title: 'Frequently Asked Questions', highlight: 'Questions',
-        items: [
-          { question: 'What design services does Vetri IT Systems offer?', answer: 'Our current package includes custom logo design, front-and-back visiting card design and A5 brochure design.' },
-          { question: 'How much does the design package cost?', answer: 'The complete package costs ₹2,000. It includes one customized logo, one front-and-back business visiting card design and one four-page A5 brochure design.' },
-          { question: 'What is included in the logo design service?', answer: 'One customized logo design tailored to your business identity, with final files provided in PDF and JPG formats.' },
-          { question: 'Do you provide professional visiting card design?', answer: 'Yes. The package includes one business visiting card design with front and back layouts, your business details and styling coordinated with your logo and brand colours.' },
-          { question: 'What brochure design do you provide?', answer: 'The package includes one customized A5 brochure design with business information and service highlights.' },
-          { question: 'Do you offer brochure design and printing?', answer: 'We provide the design. Printing charges are not included in the package.' },
-          { question: 'Can I add more brochure pages?', answer: 'Yes. Additional brochure pages cost ₹250 per page.' },
-          { question: 'What if I need changes after final approval?', answer: 'Changes after final approval are charged separately.' },
-        ],
+        items: GRAPHIC_DESIGN_FAQS,
       },
     },
     {
@@ -790,7 +797,7 @@ export const servicePages = {
         requirement_label: 'Required Design Service',
         requirements: ['Logo, Visiting Card & Brochure Design Package', 'Custom Logo Design', 'Professional Visiting Card Design', 'Business Brochure Design', 'Extra Brochure Pages'],
         budgets: [],
-        brochure_text: 'Download Brochure', brochure_link: '/media/brochures/graphic-design-brochure.png',
+        brochure_text: 'Download Graphic Design Brochure', brochure_link: '/media/brochures/graphic-design-brochure.png',
         button_text: 'Get This Package', whatsapp_text: '',
         success_message: 'Thank you! Our team will contact you shortly.',
       },
@@ -846,7 +853,7 @@ export const servicePages = {
           {
             tag: 'Starter', icon: 'LayoutTemplate', name: 'Single-Page Website', price: '₹3,000 + GST',
             features: ['1 year Server Hosting', '1 year Domain Free', 'Basic contact integration', 'Mobile Responsive Design', 'No Payment Gateway'],
-            secondary_text: 'Download Brochure', secondary_link: '/media/brochures/landing-page-brochure.pdf',
+            secondary_text: 'Download Landing Page Brochure', secondary_link: '/media/brochures/landing-page-brochure.pdf',
             button_text: 'Get This Package', button_link: '#enquiry',
           },
           {

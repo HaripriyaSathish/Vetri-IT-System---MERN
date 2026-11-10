@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
+import { useLocation } from 'react-router-dom';
+import { schemaForPath, SITE_URL } from '../../lib/schemaMarkup';
 import { ICONS } from '../../lib/icons';
-import { mediaUrl, isVideo } from '../../lib/media';
+import { mediaUrl, isVideo, imageSrcSet } from '../../lib/media';
 
 // Splits a heading into words (for the word-by-word scroll reveal) and colours
 // the `highlight` part in brand orange
@@ -76,14 +78,18 @@ export function CountUp({ value = '', duration = 1600 }) {
 // Our own images (/media/...png|jpg|webp) are requested at `width` px as WebP; the server resizes and caches them
 const sizable = (url, width) => width && /^\/media\/[^?]+\.(png|jpe?g|webp)$/i.test(url);
 
-export function Media({ m, width, className, ...rest }) {
+// width/height attributes: "width" is the size the image is requested at, "height" follows the
+// slot's aspect ratio (16:9 unless the call site passes one); CSS keeps height:auto so nothing stretches.
+// "sizes" defaults to "full width up to the requested width"; pass it where the image is much narrower than that.
+export function Media({ m, width, height, sizes, className, ...rest }) {
   if (!m?.url) return null;
   if (isVideo(m))
     return <video className={className} src={mediaUrl(m.url)} autoPlay muted loop playsInline {...rest} />;
   const sized = sizable(m.url, width)
-    ? { src: mediaUrl(`${m.url}?w=${width}`), srcSet: `${mediaUrl(`${m.url}?w=${width}`)} 1x, ${mediaUrl(`${m.url}?w=${width * 2}`)} 2x` }
+    ? { src: mediaUrl(`${m.url}?w=${width}`), srcSet: imageSrcSet(m.url, width), sizes: sizes || `(max-width: ${width}px) 100vw, ${width}px` }
     : { src: mediaUrl(m.url) };
-  return <img className={className} {...sized} alt={m.alt || ''} loading="lazy" decoding="async" {...rest} />;
+  const dims = width ? { width, height: height || Math.round((width * 9) / 16) } : {};
+  return <img className={className} {...sized} {...dims} alt={m.alt || ''} loading="lazy" decoding="async" {...rest} />;
 }
 
 // Fades children in when they scroll into view
@@ -111,9 +117,18 @@ export function Reveal({ as: Tag = 'div', className = '', children, ...rest }) {
 }
 
 export function Seo({ page }) {
+  const { pathname } = useLocation();
   if (!page) return null;
+  // self-referencing canonical: live domain + current path (no trailing slash, no query/hash),
+  // so localhost, www or ?utm links always point Google at the one real URL
+  const canonical = `${SITE_URL}${pathname.replace(/\/+$/, '') || '/'}`;
   return (
     <Helmet>
+      <link rel="canonical" href={canonical} />
+      {/* this page's own JSON-LD only (the global Corporation schema is in index.html) */}
+      {schemaForPath(pathname).map((s, i) => (
+        <script key={i} type="application/ld+json">{JSON.stringify(s)}</script>
+      ))}
       {page.meta_title && <title>{page.meta_title}</title>}
       {page.meta_description && <meta name="description" content={page.meta_description} />}
       {page.meta_keywords && <meta name="keywords" content={page.meta_keywords} />}

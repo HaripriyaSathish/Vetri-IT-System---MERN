@@ -5,8 +5,8 @@ export default function About({ c }) {
     <section className="section">
       <div className="container about">
         <Reveal className="about__media img-wipe">
-          <Media m={c.image} width={900} className="about__img" />
-          {c.image_secondary?.url && <Media m={c.image_secondary} width={360} className="about__img2" />}
+          <Media m={c.image} width={900} sizes="(max-width: 960px) 100vw, 620px" className="about__img" />
+          {c.image_secondary?.url && <Media m={c.image_secondary} width={360} sizes="(max-width: 960px) 42vw, 260px" className="about__img2" />}
           {c.badge_value && (
             <div className="about__badge"><strong>{c.badge_value}</strong><span>{c.badge_label}</span></div>
           )}

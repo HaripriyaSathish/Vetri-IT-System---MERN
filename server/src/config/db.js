@@ -34,7 +34,7 @@ pg.types.setTypeParser(20, (v) => parseInt(v, 10)); // COUNT(*) / BIGINT -> numb
 pg.types.setTypeParser(1700, (v) => parseFloat(v)); // NUMERIC -> number
 
 // tables whose primary key is not an "id" column (no RETURNING id on insert)
-const NO_ID = new Set(['settings', 'media_chunks']);
+const NO_ID = new Set(['settings', 'media_chunks', 'visitor_days', 'page_view_days']);
 
 const toPgValue = (v) => {
   if (typeof v === 'boolean') return v ? 1 : 0;

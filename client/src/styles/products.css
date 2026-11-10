@@ -1,8 +1,3 @@
-/* ---------- Icon cards: balanced rows (5 = 3 + 2 centered, 4 = one row) ---------- */
-.svc-cards { display: flex; flex-wrap: wrap; justify-content: center; }
-.svc-cards > .svc-card { flex: 0 1 calc((100% - 44px) / 3); }
-.svc-cards--4 > .svc-card { flex-basis: calc((100% - 66px) / 4); }
-.svc-cards--2 > .svc-card { flex-basis: calc((100% - 22px) / 2); }
 
 /* ---------- Hero eyebrow ---------- */
 .phero__eyebrow { margin-bottom: 18px; }
@@ -100,14 +95,12 @@
   .vprod__actions { flex-direction: row; width: 100%; }
   .veco, .vsplit { grid-template-columns: 1fr; }
   .vsplit { padding: 30px 22px; }
-  .svc-cards > .svc-card, .svc-cards--4 > .svc-card { flex-basis: calc((100% - 22px) / 2); }
 }
 @media (max-width: 640px) {
   .vprod__card { padding: 20px; }
   .vprod__media { grid-template-columns: 1fr; }
   .vprod__id h3 { font-size: 23px; }
   .vprod__actions { flex-wrap: wrap; }
-  .svc-cards > .svc-card, .svc-cards--4 > .svc-card, .svc-cards--2 > .svc-card { flex-basis: 100%; }
   .veco__hub { --r: 34vw; }
   .veco__node-inner { width: 86px; padding: 9px 6px; }
   .vcode__chip--1 { left: -6px; }

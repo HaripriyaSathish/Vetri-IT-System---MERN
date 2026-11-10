@@ -106,6 +106,21 @@ export const schema = [
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
   )`,
 
+  // Website visitors: one row per visitor per day (visitor_id = random id kept in the browser,
+  // no IP or personal data) and one row per page per day. visit_date is 'YYYY-MM-DD' in India time.
+  `CREATE TABLE IF NOT EXISTS visitor_days (
+    visit_date VARCHAR(10) NOT NULL,
+    visitor_id VARCHAR(40) NOT NULL,
+    views INT DEFAULT 1,
+    PRIMARY KEY (visit_date, visitor_id)
+  )`,
+  `CREATE TABLE IF NOT EXISTS page_view_days (
+    visit_date VARCHAR(10) NOT NULL,
+    path VARCHAR(200) NOT NULL,
+    views INT DEFAULT 1,
+    PRIMARY KEY (visit_date, path)
+  )`,
+
   // File bytes of admin uploads, stored in 8MB pieces so uploads survive hosts with a
   // temporary disk (e.g. Render): a missing file is rebuilt from here on first request.
   `CREATE TABLE IF NOT EXISTS media_chunks (

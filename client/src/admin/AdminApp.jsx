@@ -8,6 +8,7 @@ import Dashboard from './pages/Dashboard';
 import PageLayout from './pages/PageLayout';
 import SectionEditor from './pages/SectionEditor';
 import Enquiries from './pages/Enquiries';
+import Visitors from './pages/Visitors';
 import MediaLibrary from './pages/MediaLibrary';
 import Seo from './pages/Seo';
 import SiteSettings from './pages/SiteSettings';
@@ -32,6 +33,7 @@ export default function AdminApp() {
             <Route path="pages/:page" element={<PageLayout />} />
             <Route path="pages/:page/:key" element={<SectionEditor />} />
             <Route path="enquiries" element={<Enquiries />} />
+            <Route path="visitors" element={<Visitors />} />
             <Route path="media" element={<MediaLibrary />} />
             <Route path="seo" element={<Seo />} />
             <Route path="settings" element={<SiteSettings />} />

@@ -63,7 +63,7 @@ export default function CollectionManager({ resource, hint }) {
               <div key={it.id} className={`adm-row${it.is_active ? '' : ' adm-row--off'}`}>
                 {cfg.imageKey && (
                   <div className="adm-row__thumb">
-                    {it[cfg.imageKey]?.url ? <img src={mediaUrl(it[cfg.imageKey].url)} alt="" /> : <ImageOff size={18} />}
+                    {it[cfg.imageKey]?.url ? <img src={mediaUrl(it[cfg.imageKey].url)} alt="" width="160" height="120" /> : <ImageOff size={18} />}
                   </div>
                 )}
                 <div className="adm-row__text">

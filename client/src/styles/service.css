@@ -33,8 +33,9 @@
 .pclients__card { display: block; border-radius: 24px; background: #fff; border: 1px solid var(--border); box-shadow: var(--shadow); overflow: hidden; transition: box-shadow 0.4s, border-color 0.4s; }
 .pclients__card:hover { box-shadow: var(--shadow-lg); border-color: transparent; }
 .pclients__media { position: relative; aspect-ratio: 16 / 9; overflow: hidden; display: grid; place-items: center; padding: 16px; background: radial-gradient(circle at 20% 0%, #fff, var(--tint) 70%); }
-/* full screenshot, never cropped */
-.pclients__media img { width: 100%; height: 100%; object-fit: contain; border-radius: 10px; filter: drop-shadow(0 14px 22px rgba(0, 38, 115, 0.18)); transition: transform 0.8s var(--ease); }
+/* full screenshot or logo, never cropped: pinned inside the 16:9 box (a grid item's 100% height
+   followed the image instead, so square logos overflowed and were cut off) */
+.pclients__media img { position: absolute; inset: 16px; width: calc(100% - 32px); height: calc(100% - 32px); object-fit: contain; border-radius: 10px; filter: drop-shadow(0 14px 22px rgba(0, 38, 115, 0.18)); transition: transform 0.8s var(--ease); }
 .pclients__card:hover .pclients__media img { transform: scale(1.05) translateY(-4px); }
 .pclients__shine { position: absolute; inset: 0; background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.35) 50%, transparent 65%); transform: translateX(-100%); transition: transform 0.9s var(--ease); pointer-events: none; }
 .pclients__card:hover .pclients__shine { transform: translateX(100%); }
@@ -193,6 +194,10 @@
 .pbroch { position: relative; overflow: hidden; display: grid; grid-template-columns: 1.3fr 1fr; align-items: center; gap: 30px; padding: 54px 60px; border-radius: 30px; color: #fff; background: radial-gradient(circle at 85% 20%, rgba(42, 155, 255, 0.35), transparent 40%), linear-gradient(120deg, var(--navy-900), var(--navy) 60%, #1a4bb0); }
 .pbroch h2 { color: #fff; font-size: clamp(26px, 2.6vw, 38px); font-weight: 800; letter-spacing: -1px; }
 .pbroch p { margin: 14px 0 26px; color: rgba(255, 255, 255, 0.85); max-width: 480px; }
+/* one link per brochure file, under the "download all" button */
+.pbroch__files { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 18px 0 0; padding: 0; font-size: 14px; }
+.pbroch__files a { display: inline-flex; align-items: center; gap: 7px; color: rgba(255, 255, 255, 0.9); font-weight: 600; text-decoration: underline; text-decoration-color: rgba(255, 255, 255, 0.35); text-underline-offset: 4px; transition: color 0.25s, text-decoration-color 0.25s; }
+.pbroch__files a:hover { color: #ffb38a; text-decoration-color: currentColor; }
 .pbroch__art { position: relative; height: 230px; }
 .pbroch__circle { position: absolute; width: 240px; height: 240px; right: -40px; bottom: -110px; border-radius: 50%; background: var(--orange); animation: orbDrift 10s ease-in-out infinite alternate; }
 .pbroch__book { position: absolute; right: 22%; top: 6px; width: 170px; height: 220px; padding: 20px 18px; border-radius: 6px 16px 16px 6px; background: linear-gradient(160deg, #fff, #e9eefb); color: var(--navy); box-shadow: -10px 0 0 #c9d6ee, 0 30px 50px -20px rgba(0, 0, 0, 0.6); transform: perspective(700px) rotateY(-22deg) rotateZ(6deg); animation: bookFloat 6s ease-in-out infinite; display: flex; flex-direction: column; }
@@ -436,7 +441,8 @@
 .pprice--showcase .pprice__features li > span { width: 21px; height: 21px; border: 0; background: var(--orange); color: #fff; }
 .pprice--showcase .pprice__features li.no > span { background: #c3cad8; color: #fff; }
 .pprice--showcase .pprice__card .pprice__actions { flex-direction: row; flex-wrap: wrap; gap: 10px; margin-left: 0; padding-top: 26px; }
-.pprice--showcase .pprice__actions .btn { flex: 1 1 140px; min-width: 0; justify-content: center; padding: 13px 14px; border-radius: 12px; white-space: nowrap; }
+/* side by side when both labels fit, otherwise each button takes its own full-width row (never clipped) */
+.pprice--showcase .pprice__actions .btn { flex: 1 1 140px; min-width: max-content; justify-content: center; padding: 13px 14px; border-radius: 12px; white-space: nowrap; }
 .pprice--showcase .pprice__actions .btn--outline { border-color: #ffc4a8; color: var(--orange); background: #fff; }
 .pprice--showcase .pprice__actions .btn--primary svg { transition: transform 0.3s var(--ease); }
 .pprice--showcase .pprice__actions .btn--primary:hover svg { transform: translateX(3px); }
@@ -518,3 +524,13 @@
 }
 @media (hover: none) { .wtile:hover, .wtile.reveal.in.done:hover { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .wtiles__orb, .wtile.reveal.in .wtile__icon { animation: none; } }
+
+/* ---------- Icon cards: balanced rows (5 = 3 + 2 centered, 4 = one row) ----------
+   Moved here from products.css: the homepage's industry cards use them too, and service.css ships with
+   the homepage while products.css now loads only with the service pages. Kept last so they still win. */
+.svc-cards { display: flex; flex-wrap: wrap; justify-content: center; }
+.svc-cards > .svc-card { flex: 0 1 calc((100% - 44px) / 3); }
+.svc-cards--4 > .svc-card { flex-basis: calc((100% - 66px) / 4); }
+.svc-cards--2 > .svc-card { flex-basis: calc((100% - 22px) / 2); }
+@media (max-width: 960px) { .svc-cards > .svc-card, .svc-cards--4 > .svc-card { flex-basis: calc((100% - 22px) / 2); } }
+@media (max-width: 640px) { .svc-cards > .svc-card, .svc-cards--4 > .svc-card, .svc-cards--2 > .svc-card { flex-basis: 100%; } }

@@ -9,7 +9,8 @@ import * as admin from '../controllers/adminController.js';
 export const publicRoutes = Router()
   .get('/site', pub.getSite)
   .get('/pages/:slug', pub.getPage)
-  .post('/enquiries', pub.createEnquiry);
+  .post('/enquiries', pub.createEnquiry)
+  .post('/visit', pub.trackVisit);
 
 /* Auth */
 export const authRoutes = Router()
@@ -21,6 +22,7 @@ export const authRoutes = Router()
 const a = Router();
 a.use(protect);
 a.get('/dashboard', admin.dashboard);
+a.get('/visitors', admin.visitors);
 
 a.get('/sections', admin.listSections);
 a.put('/sections/reorder', admin.reorderSections);

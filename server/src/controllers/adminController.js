@@ -4,6 +4,7 @@ import fs from 'fs';
 import path from 'path';
 import { MEDIA_DIR, pathToUrl, resourceTypeOf, imageDimensions, removeFile } from '../config/storage.js';
 import { storeChunks } from '../utils/mediaStore.js';
+import { visitorStats } from '../utils/visitors.js';
 import { asyncHandler, httpError } from '../utils/helpers.js';
 
 /* ---------- Generic collections ---------- */
@@ -131,6 +132,9 @@ export const dashboard = asyncHandler(async (req, res) => {
     storage: { folder: 'server/media', database: dialect === 'postgres' ? 'PostgreSQL' : 'MySQL' },
   });
 });
+
+/* ---------- Website visitors ---------- */
+export const visitors = asyncHandler(async (req, res) => res.json(await visitorStats()));
 
 /* ---------- Media library (server/media folder + database copy of uploads) ---------- */
 export const listMedia = asyncHandler(async (req, res) => {

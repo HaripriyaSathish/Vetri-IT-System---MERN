@@ -9,7 +9,7 @@ export default function Hero({ c }) {
   return (
     <section className="hero">
       {/* Original banner at its own aspect ratio (no zoom/crop on desktop) */}
-      <div className="hero__bg"><Media m={c.background} width={2000} loading="eager" /></div>
+      <div className="hero__bg"><Media m={c.background} width={2000} height={800} sizes="100vw" loading="eager" fetchpriority="high" /></div>
       <div className="hero__overlay" />
       <div className="container hero__inner">
         <div className="hero__content">

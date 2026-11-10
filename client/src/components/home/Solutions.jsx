@@ -57,7 +57,7 @@ export default function Solutions({ c, data }) {
             <div className="solution__visual">
               <div className="browser tilt">
                 <div className="browser__bar"><i /><i /><i /></div>
-                <Media m={s.image} width={1000} />
+                <Media m={s.image} width={1000} sizes="(max-width: 960px) 100vw, 620px" />
               </div>
               {s.live_label && <p className="solution__live"><span className="live-dot" />{s.live_label}</p>}
             </div>

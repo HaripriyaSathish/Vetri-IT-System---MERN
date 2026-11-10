@@ -1,0 +1,125 @@
+{
+ "page": [
+  {
+   "id": 303,
+   "slug": "graphic-designing",
+   "name": "Graphic Designing",
+   "meta_title": "Graphic Designing | Vetri IT Systems Private Limited",
+   "meta_description": "Graphic design services from Vetri IT Systems: logos, branding, social media creatives, brochures and marketing designs.",
+   "meta_keywords": null,
+   "og_image": null,
+   "updated_at": "2026-10-28T10:34:58.000Z"
+  }
+ ],
+ "sections": [
+  {
+   "id": 92,
+   "page_slug": "graphic-designing",
+   "section_key": "brochure",
+   "label": "Brochure Download",
+   "content": {
+    "link": "",
+    "files": [
+     {
+      "file": {
+       "alt": "Graphic Design Package Brochure",
+       "url": "/media/brochures/graphic-design-brochure.png",
+       "type": "image",
+       "public_id": ""
+      },
+      "title": "Graphic Design Package Brochure"
+     }
+    ],
+    "title": "Download Graphic Designing Brochure",
+    "highlight": "Designing Brochure",
+    "book_label": "VIS",
+    "book_title": "Graphic Designing",
+    "button_text": "Download Brochure",
+    "description": "Explore our graphic designing services, capabilities and solutions in our company brochure.",
+    "book_caption": "COMPANY BROCHURE"
+   },
+   "sort_order": 2,
+   "is_active": 1,
+   "updated_at": "2026-10-28T11:51:31.000Z"
+  },
+  {
+   "id": 91,
+   "page_slug": "graphic-designing",
+   "section_key": "enquiry",
+   "label": "Enquiry Form",
+   "content": {
+    "image": {
+     "alt": "Design team discussing a project",
+     "url": "/media/cta.png",
+     "type": "image",
+     "public_id": ""
+    },
+    "title": "Have a Design Project in Mind?",
+    "budgets": [
+     "Below ₹5,000",
+     "₹5,000 – ₹15,000",
+     "₹15,000 – ₹50,000",
+     "Above ₹50,000"
+    ],
+    "highlight": "Design Project",
+    "button_text": "Get a Quote",
+    "description": "Tell us what you need and our design team will get back to you with ideas and a quote.",
+    "requirements": [
+     "Logo & Branding",
+     "Social Media Creatives",
+     "Brochure & Print Design",
+     "UI / Web Design",
+     "Other"
+    ],
+    "whatsapp_text": "WhatsApp Us",
+    "success_message": "Thank you! Our team will contact you shortly."
+   },
+   "sort_order": 3,
+   "is_active": 1,
+   "updated_at": "2026-10-28T11:46:20.000Z"
+  },
+  {
+   "id": 90,
+   "page_slug": "graphic-designing",
+   "section_key": "hero",
+   "label": "Hero Banner",
+   "content": {
+    "align": "center",
+    "image": {
+     "alt": "Graphic design team working on brand creatives",
+     "url": "/media/marketing.png",
+     "type": "image",
+     "public_id": ""
+    },
+    "title": "Graphic Designing That Makes Your Brand Memorable",
+    "button": {
+     "link": "#enquiry",
+     "text": "Get a Quote"
+    },
+    "highlight": "Memorable",
+    "description": "Logos, brand identity, social media creatives, brochures and marketing designs crafted to look great and communicate clearly."
+   },
+   "sort_order": 1,
+   "is_active": 1,
+   "updated_at": "2026-10-28T10:34:58.000Z"
+  }
+ ],
+ "service": [
+  {
+   "id": 13,
+   "slug": "graphic-designing",
+   "title": "Graphic Designing",
+   "nav_label": "Graphic Designing",
+   "nav_icon": "Palette",
+   "badge": "Creative Design",
+   "flow": null,
+   "description": "Logos, branding, social media creatives and marketing designs.",
+   "image": null,
+   "link": "/graphic-designing",
+   "link_title": "Graphic design services",
+   "sort_order": 5,
+   "is_active": 1,
+   "show_on_home": 0
+  }
+ ]
+}

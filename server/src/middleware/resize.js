@@ -6,7 +6,7 @@ import { MEDIA_DIR, MEDIA_URL, urlToPath } from '../config/storage.js';
 // "/media/items/a.png?w=900" -> a 900px-wide WebP copy, made once and cached on disk.
 // Originals are untouched; anything else (no ?w, videos, PDFs, missing files) falls through.
 const CACHE_DIR = path.resolve(MEDIA_DIR, '../.media-cache');
-const WIDTHS = [320, 480, 640, 900, 1200, 1400, 1920];
+const WIDTHS = [160, 320, 480, 640, 900, 1200, 1400, 1920]; // keep in step with client/src/lib/media.js IMAGE_WIDTHS
 const RESIZABLE = /\.(png|jpe?g|webp)$/i;
 const pending = new Map();
 

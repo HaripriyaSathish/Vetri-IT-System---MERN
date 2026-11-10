@@ -37,7 +37,8 @@ const PAGE_EXTRAS = {
   'digital-marketing': {
     heroArt: 'marketing',
     heroArtAlt: 'Digital marketer promoting a business with SEO, search ads, social media and analytics',
-    after: { services: DigitalWork },
+    // "Our Work" showcase goes after the Packages section (falls back to after Our Services if Packages is hidden)
+    after: { packages: DigitalWork, services: DigitalWork },
   },
 };
 
@@ -53,9 +54,20 @@ export default function ServicePage({ slug, title }) {
   }, [slug]);
 
   if (error) return <ComingSoon title={title} />;
-  if (!data) return <div className="page-state"><span className="loader" /></div>;
+  if (!data) return <div className="page-state page-state--loading"><span className="loader" /></div>;
 
   const extras = PAGE_EXTRAS[slug] || {};
+  // each extra section is shown once, after the first of its listed keys that is on the page
+  const shown = new Set();
+  const afterFor = (key) => {
+    const After = extras.after?.[key];
+    if (!After || shown.has(After)) return null;
+    const keys = Object.keys(extras.after).filter((k) => extras.after[k] === After);
+    const present = keys.find((k) => data.sections.some((s) => s.section_key === k));
+    if (present !== key) return null;
+    shown.add(After);
+    return After;
+  };
   return (
     <div className={`service-page service-page--${slug}`}>
       <Seo page={data.page} />
@@ -65,7 +77,7 @@ export default function ServicePage({ slug, title }) {
         if (type === 'hero' && extras.heroArt && !c.art) c = { ...c, align: 'split', art: extras.heroArt, art_alt: extras.heroArtAlt };
         if (type === 'clients' && extras.clientsLayout && !c.layout) c = { ...c, layout: extras.clientsLayout };
         const Section = type === 'hero' && c.align === 'split' ? SplitHero : registry[type];
-        const After = extras.after?.[section_key];
+        const After = afterFor(section_key);
         return (
           <Fragment key={section_key}>
             {Section && <Section c={c} data={data} page={data.page} />}

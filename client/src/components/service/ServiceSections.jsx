@@ -24,7 +24,7 @@ export function PageHero({ c, data }) {
   const button = c.button?.text ? c.button : fallbackHeroButton(data);
   return (
     <section className={`phero phero--${c.align === 'left' ? 'left' : 'center'}`}>
-      <div className="phero__bg"><Media m={c.image} width={1920} loading="eager" /></div>
+      <div className="phero__bg"><Media m={c.image} width={1920} height={768} sizes="100vw" loading="eager" fetchpriority="high" /></div>
       <div className="phero__overlay" />
       <span className="phero__orb phero__orb--1" /><span className="phero__orb phero__orb--2" />
       <Reveal className="container phero__inner">
@@ -302,9 +302,13 @@ const PlanFeatures = ({ features }) => (
 
 // Our own files (/media/..., e.g. a brochure PDF or PNG) download in place; anything else goes through SmartLink
 const isDownload = (link = '') => isFileUrl(link) || /^\/media\//.test(link);
+// Download Brochure buttons: animated gradient fill, shine and a bouncing download icon (service.css .btn--brochure)
+const BrochureLabel = ({ text }) => (
+  <><span className="btn--brochure__ic"><Download size={15} /></span>{text}</>
+);
 const SecondaryLink = ({ p }) => (isDownload(p.secondary_link)
-  ? <a href={downloadUrl(p.secondary_link)} download className="btn btn--outline"><Download size={16} />{p.secondary_text}</a>
-  : <SmartLink to={p.secondary_link} className="btn btn--outline"><Download size={16} />{p.secondary_text}</SmartLink>);
+  ? <a href={downloadUrl(p.secondary_link)} download className="btn btn--brochure"><BrochureLabel text={p.secondary_text} /></a>
+  : <SmartLink to={p.secondary_link} className="btn btn--brochure"><BrochureLabel text={p.secondary_text} /></SmartLink>);
 
 const PlanActions = ({ p }) => (
   <div className="pprice__actions">
@@ -432,7 +436,7 @@ const saveFile = (url, name) => {
 export function Brochure({ c }) {
   // brochure files uploaded in the admin (older content had a single file / link)
   const files = (c.files || []).filter((f) => f.file?.url)
-    .map((f) => ({ url: downloadUrl(f.file.url), name: downloadName(f.title || fileName(f.file.url), f.file.url) }));
+    .map((f) => ({ url: downloadUrl(f.file.url), title: f.title || fileName(f.file.url), name: downloadName(f.title || fileName(f.file.url), f.file.url) }));
   const single = !files.length && (c.file?.url ? downloadUrl(c.file.url) : mediaUrl(c.link));
   if (!files.length && !single) return null; // shown once a brochure file or link is added in the admin
 
@@ -455,14 +459,23 @@ export function Brochure({ c }) {
           <div className="pbroch__copy">
             <h2><Highlight text={c.title} highlight={c.highlight} /></h2>
             {c.description && <p>{c.description}</p>}
-            <a href={files[0]?.url || single} {...linkProps} onClick={downloadAll} className="btn btn--primary btn--lg">
-              <Download size={17} />{c.button_text || 'Download Brochure'}
+            <a href={files[0]?.url || single} {...linkProps} onClick={downloadAll} className="btn btn--brochure btn--lg">
+              <BrochureLabel text={c.button_text || 'Download Brochure'} />
             </a>
+            {/* with several files the button downloads them all by script; each PDF also gets its own real,
+                descriptive link so visitors can pick one and search engines can find every brochure */}
+            {files.length > 1 && (
+              <ul className="pbroch__files">
+                {files.map((f) => (
+                  <li key={f.url}><a href={f.url} download={f.name}><Download size={14} aria-hidden="true" />Download {f.title}</a></li>
+                ))}
+              </ul>
+            )}
           </div>
           {preview ? (
             <a className="pbroch__preview" href={mediaUrl(preview.file.url)} target="_blank" rel="noreferrer" aria-label={`Open ${preview.title || 'brochure'}`}>
               <span className="pbroch__circle" />
-              <Media m={{ ...preview.file, alt: preview.file.alt || preview.title }} width={520} />
+              <Media m={{ ...preview.file, alt: preview.file.alt || preview.title }} width={520} height={736} />
             </a>
           ) : (
             <div className="pbroch__art" aria-hidden="true">
@@ -480,50 +493,8 @@ export function Brochure({ c }) {
   );
 }
 
-/* ---------- Icon cards (services, why choose) ---------- */
-// "tiles" layout (Website Development › Our Services): the colourful wave cards from the home
-// "Why Choose" section — white top with icon + title, gradient panel with a wavy edge below
-function IconTiles({ c }) {
-  const items = c.items || [];
-  return (
-    <section className="section wtiles-section">
-      <span className="wtiles__orb" aria-hidden="true" />
-      <div className="container">
-        <SectionHead c={c} />
-        <div className={`wtiles wtiles--${items.length}`}>
-          {items.map((it, i) => (
-            <Reveal key={it.title} as="article" className="wtile" style={{ '--i': i }}>
-              <span className="wtile__icon"><Icon name={it.icon} size={28} /></span>
-              <h3>{it.title}</h3>
-              <p>{it.description}</p>
-            </Reveal>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-export function IconCards({ c }) {
-  if (c.layout === 'tiles') return <IconTiles c={c} />;
-  return (
-    <section className="section">
-      <div className="container">
-        <SectionHead c={c} />
-        <div className={`svc-cards svc-cards--${(c.items || []).length} stagger`}>
-          {(c.items || []).map((it, i) => (
-            <Reveal key={it.title} className="svc-card tilt">
-              <span className="svc-card__no" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-              <span className="icon-box icon-box--lg"><Icon name={it.icon} size={24} /></span>
-              <h3>{it.title}</h3>
-              <p>{it.description}</p>
-            </Reveal>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
+// Icon cards live in their own module (the homepage uses them); re-exported for the service pages
+export { IconCards } from './IconCards';
 
 /* ---------- Service offerings: illustrated cards with a feature list ---------- */
 export function Offerings({ c }) {
@@ -669,8 +640,8 @@ export function EnquiryCta({ c, page, data }) {
             {c.description && <p>{c.description}</p>}
             <div className="penq__btns">
               {c.brochure_text && c.brochure_link && (isDownload(c.brochure_link)
-                ? <a href={downloadUrl(c.brochure_link)} download className="btn btn--white"><Download size={16} />{c.brochure_text}</a>
-                : <SmartLink to={c.brochure_link} className="btn btn--white"><Download size={16} />{c.brochure_text}</SmartLink>)}
+                ? <a href={downloadUrl(c.brochure_link)} download className="btn btn--brochure"><BrochureLabel text={c.brochure_text} /></a>
+                : <SmartLink to={c.brochure_link} className="btn btn--brochure"><BrochureLabel text={c.brochure_text} /></SmartLink>)}
               {/* an empty WhatsApp text in the admin hides the button */}
               {wa && c.whatsapp_text !== '' && <a href={wa} target="_blank" rel="noreferrer" className="btn btn--white">{c.whatsapp_text || 'WhatsApp Us'}</a>}
             </div>

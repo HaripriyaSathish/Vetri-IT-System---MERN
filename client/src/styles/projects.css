@@ -9,32 +9,36 @@
 /* ---------- Hero: laptop + phone with cycling screenshots ---------- */
 .shero__art--screens { min-height: 400px; }
 .pshow { position: relative; width: 100%; max-width: 580px; margin: 0 auto; padding: 30px 30px 50px 10px; }
-.pshow__orb { position: absolute; top: 34px; left: -6px; width: 110px; height: 110px; border-radius: 50%; background: var(--orange); animation: orbDrift 10s ease-in-out infinite alternate; }
+.pshow__orb { position: absolute; top: 34px; left: -6px; width: 110px; height: 110px; border-radius: 50%; background: var(--orange); animation: pshowOrb 10s ease-in-out infinite alternate; }
+/* small drift that stays inside the banner (the shared orbDrift moves 120px up and got clipped at the top) */
+@keyframes pshowOrb { to { transform: translate(26px, 16px) scale(1.08); } }
 .pshow__ring { position: absolute; top: -10px; right: -10px; width: 190px; height: 190px; border-radius: 50%; border: 1.5px solid #c9d6f2; animation: pshowSpin 30s linear infinite; }
 .pshow__ring::after { content: ''; position: absolute; top: 14px; left: 34px; width: 10px; height: 10px; border-radius: 50%; background: var(--orange); }
 @keyframes pshowSpin { to { transform: rotate(360deg); } }
 .pshow__laptop { position: relative; z-index: 1; animation: float 8s ease-in-out infinite; }
 .pshow__screen {
-  position: relative; aspect-ratio: 16 / 10; overflow: hidden; border: 12px solid #0d1b3d; border-bottom-width: 16px; border-radius: 18px 18px 6px 6px;
+  position: relative; aspect-ratio: 16 / 9; overflow: hidden; border: 12px solid #0d1b3d; border-bottom-width: 16px; border-radius: 18px 18px 6px 6px;
   background: #0d1b3d; box-shadow: 0 40px 70px -30px rgba(0, 38, 115, 0.55);
 }
-.pshow__screen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; opacity: 0; transform: scale(1.06); transition: opacity 0.9s var(--ease), transform 3.8s linear; }
-.pshow__screen img.on { opacity: 1; transform: scale(1); }
+.pshow__screen img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: contain; object-position: center; opacity: 0; transform: translateY(8px); transition: opacity 0.9s var(--ease), transform 0.9s var(--ease); animation: none; }
+.pshow__screen img.on { opacity: 1; transform: none; }
 .pshow__base { display: block; height: 14px; margin: 0 -7%; border-radius: 0 0 22px 22px; background: linear-gradient(#d5dbe8, #aab4c8); box-shadow: 0 18px 30px -16px rgba(0, 38, 115, 0.5); }
 .pshow__phone {
-  position: absolute; z-index: 2; right: 6px; bottom: 26px; width: 26%; padding: 6px; border-radius: 20px; background: #0d1b3d;
+  position: absolute; z-index: 2; right: 0; bottom: 22px; width: 22%; padding: 6px; border-radius: 20px; background: #0d1b3d;
   box-shadow: 0 26px 40px -18px rgba(0, 38, 115, 0.6); animation: float 6s ease-in-out infinite reverse;
 }
-.pshow__phone-screen { aspect-ratio: 9 / 18; overflow: hidden; border-radius: 15px; background: #fff; }
-.pshow__phone-screen img { width: 100%; height: 100%; object-fit: cover; object-position: left top; animation: pshowFade 0.8s var(--ease); }
-@keyframes pshowFade { from { opacity: 0; transform: scale(1.08); } }
+/* portrait phone: the project's mobile screenshot fills it; with only a desktop capture it shows that page's top */
+.pshow__phone-screen { aspect-ratio: 9 / 19.5; overflow: hidden; border-radius: 15px; background: #fff; }
+.pshow__phone-screen img { width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: top center; animation: pshowFade 0.8s var(--ease); }
+.pshow__phone-screen.is-desktop img { object-position: left top; }
+@keyframes pshowFade { from { opacity: 0; transform: translateY(8px); } }
 .pshow__badge {
   position: absolute; z-index: 3; top: 52px; left: 26px; display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px;
   background: rgba(13, 27, 61, 0.78); color: #fff; font-size: 12.5px; font-weight: 700; backdrop-filter: blur(6px); animation: pshowFade 0.6s var(--ease);
 }
 .pshow__badge i { width: 8px; height: 8px; border-radius: 50%; background: #38d39f; box-shadow: 0 0 0 0 rgba(56, 211, 159, 0.6); animation: pshowPing 1.8s infinite; }
 @keyframes pshowPing { 70%, 100% { box-shadow: 0 0 0 8px rgba(56, 211, 159, 0); } }
-.pshow__dots { position: absolute; left: 50%; bottom: 8px; display: flex; gap: 6px; transform: translateX(-50%); }
+.pshow__dots { position: absolute; left: 50%; bottom: -6px; display: flex; gap: 6px; transform: translateX(-50%); }
 .pshow__dots i { width: 7px; height: 7px; border-radius: 99px; background: #c9d6f2; transition: width 0.4s var(--ease), background 0.4s; }
 .pshow__dots i.on { width: 22px; background: var(--orange); }
 .service-page--projects .shero + .pstats { margin-top: 0; }
@@ -93,9 +97,13 @@
 .proj__card::before { content: ''; position: absolute; z-index: 2; inset: 0 0 auto; height: 4px; background: linear-gradient(90deg, var(--navy), var(--orange)); transform: scaleX(0); transform-origin: left; transition: transform 0.5s var(--ease); }
 .proj__card:hover { transform: translateY(-8px); border-color: transparent; box-shadow: 0 30px 56px -30px rgba(0, 38, 115, 0.55); }
 .proj__card:hover::before { transform: scaleX(1); }
-.proj__shot { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #eef3fc; }
-.proj__shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform 1.6s var(--ease), object-position 3s ease; }
-.proj__card:hover .proj__shot img { transform: scale(1.06); object-position: bottom; }
+.proj__shot { position: relative; aspect-ratio: 2 / 1; overflow: hidden; background: #eef3fc; }
+.proj__shot img { width: 100%; height: 100%; object-fit: contain; object-position: center; transition: transform 1.2s var(--ease); }
+.proj__card:hover .proj__shot img { transform: scale(1.03); }
+/* logo / design-only projects: the whole artwork on a soft panel, gentle zoom instead of the screenshot pan */
+.proj__shot--logo { background: radial-gradient(circle at 30% 0%, #fff, #eef3fc 75%); }
+.proj__shot--logo img { position: absolute; inset: 14px; width: calc(100% - 28px); height: calc(100% - 28px); object-fit: contain; object-position: center; border-radius: 10px; }
+.proj__card:hover .proj__shot--logo img { transform: scale(1.04); object-position: center; }
 .proj__industry {
   position: absolute; left: 12px; bottom: 12px; max-width: calc(100% - 24px); padding: 5px 11px; border-radius: 99px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   background: rgba(13, 27, 61, 0.78); color: #fff; font-size: 11.5px; font-weight: 700; backdrop-filter: blur(6px);
@@ -225,9 +233,8 @@
 .pcase__bar i { width: 8px; height: 8px; border-radius: 50%; background: #ff6b6b; }
 .pcase__bar i:nth-child(2) { background: #ffc83d; }
 .pcase__bar i:nth-child(3) { background: #38d39f; }
-.pcase__screen { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #eef3fc; }
-.pcase__screen img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: object-position 4s ease; }
-.pcase__card.is-active:hover .pcase__screen img { object-position: bottom; }
+.pcase__screen { position: relative; aspect-ratio: 2 / 1; overflow: hidden; background: #eef3fc; }
+.pcase__screen img { width: 100%; height: 100%; object-fit: contain; object-position: center; }
 .pcase__chip {
   position: absolute; left: 18px; bottom: 14px; display: inline-flex; align-items: center; gap: 7px; max-width: calc(100% - 36px);
   padding: 8px 13px; border-radius: 99px; background: var(--navy); color: #fff; font-size: 12px; font-weight: 700;
@@ -325,8 +332,8 @@
 .pmodal__desc { margin-top: 8px; max-width: 620px; font-size: 14.5px; }
 .pmodal__chip { display: inline-flex; flex-shrink: 0; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 99px; background: #e8f7f0; color: #128a5a; font-size: 13px; font-weight: 700; }
 .pmodal__device { width: min(560px, 100%); margin: 24px auto 6px; }
-.pmodal__screen { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border: 10px solid #0d1b3d; border-bottom-width: 14px; border-radius: 16px 16px 6px 6px; background: #eef3fc; }
-.pmodal__screen img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.pmodal__screen { position: relative; aspect-ratio: 2 / 1; overflow: hidden; border: 10px solid #0d1b3d; border-bottom-width: 14px; border-radius: 16px 16px 6px 6px; background: #eef3fc; }
+.pmodal__screen img { width: 100%; height: 100%; object-fit: contain; object-position: center; }
 .pmodal__base { display: block; height: 12px; margin: 0 -6%; border-radius: 0 0 18px 18px; background: linear-gradient(#d5dbe8, #aab4c8); }
 .pmodal__cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 24px; padding: 20px 0; border-top: 1px solid #eef2f8; border-bottom: 1px solid #eef2f8; }
 .pmodal__cols > div { padding: 0 20px; }
@@ -392,6 +399,17 @@
   .pmodal__hl-grid { grid-template-columns: 1fr; }
   .pband { padding: 32px 22px; }
   .shero__art--screens { min-height: 0; }
+  .shero__art--screens.reveal { transform: translateY(24px); } /* no sideways slide: it pushed the phone past the screen edge */
+  .shero__art--screens.reveal.in { transform: none; }
+  .pshow { max-width: 440px; padding: 22px 12px 40px 4px; }
+  .pshow__orb { top: 14px; left: -4px; width: 64px; height: 64px; }
+  .pshow__ring { top: 0; right: 0; width: 110px; height: 110px; }
+  .pshow__ring::after { top: 6px; left: 20px; width: 8px; height: 8px; }
+  .pshow__screen { border-width: 7px; border-bottom-width: 10px; border-radius: 12px 12px 4px 4px; }
+  .pshow__base { height: 9px; }
+  .pshow__phone { right: 2px; bottom: 22px; width: 27%; padding: 4px; border-radius: 14px; }
+  .pshow__phone-screen { border-radius: 10px; }
+  .pshow__badge { top: 30px; left: 14px; padding: 5px 10px; font-size: 11px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .pshow__laptop, .pshow__phone, .pshow__ring, .pshow__orb, .pband__rays, .proj-ph__mark { animation: none; }

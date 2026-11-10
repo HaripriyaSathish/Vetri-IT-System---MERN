@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { NavLink, Outlet, Link, useLocation, useNavigate } from 'react-router-dom';
 import {
-  LayoutDashboard, ChevronDown, ListOrdered, Inbox, Images, Search, Settings, KeyRound, LogOut,
+  LayoutDashboard, ChevronDown, Users, ListOrdered, Inbox, Images, Search, Settings, KeyRound, LogOut,
   ExternalLink, PanelLeftClose, PanelLeftOpen, Menu, EyeOff,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
@@ -37,7 +37,7 @@ function PageNav({ page, sections = [], open, onToggle, collapsed, pathname, nav
   );
 }
 
-const LOGO = '/media/branding/SB_Interior_LLC_-_Login.png';
+const LOGO = '/media/branding/vetri-it-systems-logo.png';
 
 export default function AdminLayout() {
   const { admin, logout } = useAuth();
@@ -63,7 +63,7 @@ export default function AdminLayout() {
     <div className={`adm-shell${collapsed ? ' adm-shell--collapsed' : ''}${mobileOpen ? ' adm-shell--mobile' : ''}`}>
       <aside className="adm-side">
         <div className="adm-side__brand">
-          <img src={LOGO} alt="Vetri IT Systems" />
+          <img src={LOGO} alt="Vetri IT Systems" width="46" height="46" />
           <div className="adm-side__brand-text"><strong>Vetri IT Systems</strong><span>Admin Console</span></div>
         </div>
 
@@ -83,10 +83,11 @@ export default function AdminLayout() {
           ))}
 
 
-          <p className="adm-side__group">Leads & Media</p>
+          <p className="adm-side__group">Leads, Visitors & Media</p>
           <NavLink to="/admin/enquiries" className="adm-nav" data-tip="Enquiries">
             <Inbox size={19} /><span>Enquiries</span>{newEnquiries > 0 && <b className="adm-badge">{newEnquiries}</b>}
           </NavLink>
+          <NavLink to="/admin/visitors" className="adm-nav" data-tip="Website Visitors"><Users size={19} /><span>Website Visitors</span></NavLink>
           <NavLink to="/admin/media" className="adm-nav" data-tip="Media Library"><Images size={19} /><span>Media Library</span></NavLink>
 
           <p className="adm-side__group">Settings</p>

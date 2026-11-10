@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="160" role="img" aria-label="A5 business brochure with a page turning" viewBox="0 0 240 160"><title>A5 business brochure with a page turning</title><style>
+svg * { transform-box: fill-box; transform-origin: center; }
+@keyframes daFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes daFloatSm { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@keyframes daSpin { to { transform: rotate(360deg); } }
+@keyframes daDraw { 0% { stroke-dashoffset: 100; } 35%, 80% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -100; } }
+@keyframes daFill { 0%, 30% { opacity: 0; transform: scale(0.6); } 42%, 80% { opacity: 1; transform: scale(1); } 92%, 100% { opacity: 0; transform: scale(0.6); } }
+@keyframes daPop { 0%, 38% { transform: scale(0); } 46% { transform: scale(1.4); } 52%, 82% { transform: scale(1); } 90%, 100% { transform: scale(0); } }
+@keyframes daBlink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
+@keyframes daArm { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(-5deg); } 50% { transform: rotate(3deg); } 75% { transform: rotate(-3deg); } }
+@keyframes daHead { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(4deg); } }
+@keyframes daBreathe { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(1.015); } }
+@keyframes daSteam { 0% { opacity: 0; transform: translateY(6px); } 40% { opacity: 0.9; } 100% { opacity: 0; transform: translateY(-14px); } }
+@keyframes daTwinkle { 0%, 100% { opacity: 0.2; transform: scale(0.5) rotate(0deg); } 50% { opacity: 1; transform: scale(1.1) rotate(45deg); } }
+@keyframes daSwatch { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-5px) scale(1.15); } }
+@keyframes daFlip { 0%, 35% { transform: scaleX(1); } 45% { transform: scaleX(0); } 55%, 85% { transform: scaleX(1); } 95% { transform: scaleX(0); } 100% { transform: scaleX(1); } }
+@keyframes daFront { 0%, 44.9% { opacity: 1; } 45%, 94.9% { opacity: 0; } 95%, 100% { opacity: 1; } }
+@keyframes daBack { 0%, 44.9% { opacity: 0; } 45%, 94.9% { opacity: 1; } 95%, 100% { opacity: 0; } }
+@keyframes daTurn { 0%, 20% { transform: scaleX(1); } 50%, 70% { transform: scaleX(-1); } 100% { transform: scaleX(1); } }
+@keyframes daPage { 0%, 30% { transform: scaleX(1); } 50%, 80% { transform: scaleX(0.15); } 100% { transform: scaleX(1); } }
+@keyframes daCursor { 0%, 100% { transform: translate(0, 0); } 30% { transform: translate(-40px, 56px); } 60% { transform: translate(10px, 64px); } }
+@keyframes daBar { 0%, 15% { transform: scaleY(0); } 45%, 85% { transform: scaleY(1); } 100% { transform: scaleY(0); } }
+@keyframes daWave { 0%, 60%, 100% { transform: rotate(0deg); } 70% { transform: rotate(-22deg); } 80% { transform: rotate(10deg); } 90% { transform: rotate(-16deg); } }
+@keyframes daRocket { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+@keyframes daFlame { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(1.5); } }
+@keyframes daShadow { 0%, 35%, 55%, 85%, 100% { transform: scaleX(1); } 45%, 95% { transform: scaleX(0.4); } }
+.da-float { animation: daFloat 5s ease-in-out infinite; }
+.da-float-sm { animation: daFloatSm 4s ease-in-out infinite; }
+.da-orbit { animation: daSpin 60s linear infinite; }
+.da-draw { stroke-dasharray: 100; stroke-dashoffset: 100; animation: daDraw 5s ease-in-out infinite; }
+.da-draw--2 { animation-delay: 0.5s; }
+.da-fill { animation: daFill 5s ease-in-out infinite; }
+.da-pop { animation: daPop 5s ease-in-out infinite; }
+.da-pop--2 { animation-delay: 0.2s; }
+.da-blink { animation: daBlink 4.5s infinite; }
+.da-arm { transform-origin: 0% 0%; animation: daArm 1.6s ease-in-out infinite; }
+.da-head { transform-origin: 50% 100%; animation: daHead 5s ease-in-out infinite; }
+.da-body { transform-origin: 50% 100%; animation: daBreathe 3.5s ease-in-out infinite; }
+.da-steam { animation: daSteam 2.4s ease-out infinite; }
+.da-steam--2 { animation-delay: 1.1s; }
+.da-twinkle { animation: daTwinkle 2.6s ease-in-out infinite; }
+.da-swatch { animation: daSwatch 2.4s ease-in-out infinite; }
+.da-flip { animation: daFlip 5s ease-in-out infinite; }
+.da-face-front { animation: daFront 5s linear infinite; }
+.da-face-back { animation: daBack 5s linear infinite; }
+.da-shadow { animation: daShadow 5s ease-in-out infinite; }
+.da-turn { transform-origin: 0% 50%; animation: daTurn 4.5s ease-in-out infinite; }
+.da-page { transform-origin: 0% 50%; animation: daPage 4s ease-in-out infinite; }
+.da-cursor { transform-box: view-box; transform-origin: 0 0; animation: daCursor 5s ease-in-out infinite; }
+.da-bar { transform-origin: 50% 100%; animation: daBar 4s ease-in-out infinite; }
+.da-wave { transform-origin: 0% 100%; animation: daWave 3s ease-in-out infinite; }
+.da-rocket { transform-box: view-box; transform-origin: 0 0; animation: daRocket 3s ease-in-out infinite; }
+.da-flame { transform-origin: 50% 0%; animation: daFlame 0.4s ease-in-out infinite; }
+.da-tag { font: 800 18px 'Plus Jakarta Sans', Arial, sans-serif; fill: #e7510c; }
+@keyframes dmPing { 0% { opacity: 0; transform: translateX(-8px); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateX(12px); } }
+@keyframes dmShout { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-4deg); } }
+@keyframes dmMouth { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(0.55); } }
+@keyframes dmType { 0%, 8% { transform: scaleX(0); } 45%, 82% { transform: scaleX(1); } 92%, 100% { transform: scaleX(0); } }
+@keyframes dmCaret { 0%, 8% { transform: translateX(0); } 45%, 82% { transform: translateX(124px); } 92%, 100% { transform: translateX(0); } }
+@keyframes dmClick { 0%, 40% { transform: translate(18px, 22px); opacity: 0; } 50% { transform: translate(0, 0); opacity: 1; } 56% { transform: scale(0.82); } 62%, 82% { transform: none; opacity: 1; } 92%, 100% { opacity: 0; } }
+@keyframes dmPress { 0%, 52%, 64%, 100% { transform: scale(1); } 57% { transform: scale(0.86); } }
+@keyframes dmRise { 0% { opacity: 0; transform: translateY(12px) scale(0.5); } 25% { opacity: 1; } 100% { opacity: 0; transform: translateY(-46px) scale(1.1); } }
+@keyframes dmDot { 0%, 60%, 100% { transform: translateY(0); opacity: 0.5; } 30% { transform: translateY(-5px); opacity: 1; } }
+@keyframes dmBell { 0%, 50%, 100% { transform: rotate(0deg); } 56% { transform: rotate(16deg); } 62% { transform: rotate(-14deg); } 68% { transform: rotate(10deg); } 74% { transform: rotate(-6deg); } }
+@keyframes dmArrow { 0%, 12% { transform: translate(-140px, -80px); opacity: 0; } 18% { opacity: 1; } 34%, 84% { transform: translate(0, 0); opacity: 1; } 94%, 100% { transform: translate(0, 0); opacity: 0; } }
+@keyframes dmHit { 0%, 33%, 46%, 100% { transform: scale(1); } 38% { transform: scale(1.12); } }
+@keyframes dmFadeIn { 0%, 30% { opacity: 0; } 45%, 80% { opacity: 1; } 100% { opacity: 0; } }
+.dm-txt { font: 800 13px 'Plus Jakarta Sans', Arial, sans-serif; fill: #fff; }
+.dm-txt--sm { font-size: 9px; }
+.dm-ping { animation: dmPing 1.4s ease-out infinite; }
+.dm-shout { transform-origin: 0% 100%; animation: dmShout 1.4s ease-in-out infinite; }
+.dm-mouth { transform-origin: 50% 0%; animation: dmMouth 0.7s ease-in-out infinite; }
+.dm-type { transform-origin: 0% 50%; animation: dmType 5s steps(14, end) infinite; }
+.dm-caret { animation: dmCaret 5s steps(14, end) infinite, dmCaretBlink 0.8s steps(1) infinite; }
+@keyframes dmCaretBlink { 50% { opacity: 0; } }
+.dm-click { transform-origin: 0 0; animation: dmClick 5s ease-in-out infinite; }
+.dm-press { animation: dmPress 5s ease-in-out infinite; }
+.dm-rise { animation: dmRise 2.7s ease-out infinite; }
+.dm-dot { animation: dmDot 1.2s ease-in-out infinite; }
+.dm-bell { transform-origin: 50% 0%; animation: dmBell 3.2s ease-in-out infinite; }
+.dm-spin { animation: daSpin 14s linear infinite; }
+.dm-arrow { transform-box: view-box; transform-origin: 0 0; animation: dmArrow 4s cubic-bezier(0.5, 0, 0.2, 1) infinite; }
+.dm-target { animation: dmHit 4s ease-out infinite; }
+.dm-fade { animation: dmFadeIn 5s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { svg * { animation: none !important; } }
+</style><ellipse cx="120" cy="146" rx="84" ry="7" fill="#002673" opacity=".1"></ellipse><g transform="translate(40 22)"><rect width="80" height="114" rx="4" fill="#fff" stroke="#dbe5f7" stroke-width="2"></rect><rect x="10" y="12" width="60" height="34" rx="4" fill="#ffd9c4"></rect><circle cx="28" cy="28" r="7" fill="#e7510c"></circle><rect x="10" y="56" width="60" height="4" rx="2" fill="#c9d6f2"></rect><rect x="10" y="66" width="44" height="4" rx="2" fill="#c9d6f2"></rect><rect x="10" y="76" width="60" height="4" rx="2" fill="#c9d6f2"></rect><rect x="10" y="86" width="44" height="4" rx="2" fill="#c9d6f2"></rect><rect x="10" y="96" width="60" height="4" rx="2" fill="#c9d6f2"></rect><rect x="80" width="80" height="114" rx="4" fill="#fff" stroke="#dbe5f7" stroke-width="2"></rect><rect x="90" y="14" width="56" height="4" rx="2" fill="#c9d6f2"></rect><rect x="90" y="24" width="56" height="4" rx="2" fill="#c9d6f2"></rect><rect x="90" y="34" width="56" height="4" rx="2" fill="#c9d6f2"></rect><rect x="90" y="48" width="26" height="26" rx="4" fill="#e8efff"></rect><rect x="122" y="48" width="26" height="26" rx="4" fill="#dff5ec"></rect><rect x="90" y="82" width="58" height="20" rx="4" fill="#002673"></rect><g class="da-turn"><rect x="80" width="80" height="114" rx="4" fill="#f8faff" stroke="#c9d6f2" stroke-width="2"></rect><rect x="92" y="18" width="50" height="4" rx="2" fill="#dbe5f7"></rect><rect x="92" y="28" width="50" height="4" rx="2" fill="#dbe5f7"></rect><rect x="92" y="38" width="50" height="4" rx="2" fill="#dbe5f7"></rect><rect x="92" y="48" width="50" height="4" rx="2" fill="#dbe5f7"></rect></g></g><text x="208" y="34" class="da-tag" text-anchor="middle">A5</text></svg>

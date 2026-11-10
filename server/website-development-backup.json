@@ -1,0 +1,609 @@
+{
+ "page": [
+  {
+   "id": 3,
+   "slug": "website-development",
+   "name": "Website Development",
+   "meta_title": "Website Development | Vetri IT Systems Private Limited",
+   "meta_description": "Website Development — custom digital solutions from Vetri IT Systems Private Limited.",
+   "meta_keywords": null,
+   "og_image": null,
+   "updated_at": "2026-10-29T07:00:40.000Z"
+  }
+ ],
+ "sections": [
+  {
+   "id": 45,
+   "page_slug": "website-development",
+   "section_key": "brochure",
+   "label": "Brochure Download",
+   "content": {
+    "link": "",
+    "files": [
+     {
+      "file": {
+       "alt": "Landing Page Website Brochure",
+       "url": "/media/brochures/landing-page-brochure.pdf",
+       "type": "file",
+       "public_id": ""
+      },
+      "title": "Landing Page Website Brochure"
+     },
+     {
+      "file": {
+       "alt": "E-commerce Website Brochure",
+       "url": "/media/brochures/ecommerce-brochure.pdf",
+       "type": "file",
+       "public_id": ""
+      },
+      "title": "E-commerce Website Brochure"
+     }
+    ],
+    "title": "Download Web Development Brochure",
+    "highlight": "Development Brochure",
+    "book_label": "VIS",
+    "book_title": "Website Development",
+    "button_text": "Download Brochure",
+    "description": "Explore our website development services, capabilities and solutions in our company brochure.",
+    "book_caption": "COMPANY BROCHURE"
+   },
+   "sort_order": 7,
+   "is_active": 1,
+   "updated_at": "2026-10-29T07:00:40.000Z"
+  },
+  {
+   "id": 43,
+   "page_slug": "website-development",
+   "section_key": "capabilities",
+   "label": "Capabilities",
+   "content": {
+    "items": [
+     {
+      "icon": "Search",
+      "label": "SEO Ready"
+     },
+     {
+      "icon": "LayoutTemplate",
+      "label": "CMS"
+     },
+     {
+      "icon": "CreditCard",
+      "label": "Payment Gateway"
+     },
+     {
+      "icon": "Gauge",
+      "label": "Speed Optimised"
+     },
+     {
+      "icon": "MonitorSmartphone",
+      "label": "Responsive Design"
+     },
+     {
+      "icon": "BarChart3",
+      "label": "Analytics"
+     },
+     {
+      "icon": "ShieldCheck",
+      "label": "Secure Hosting"
+     },
+     {
+      "icon": "Languages",
+      "label": "Multilingual"
+     },
+     {
+      "icon": "Accessibility",
+      "label": "Accessibility"
+     },
+     {
+      "icon": "Workflow",
+      "label": "Custom Workflow"
+     },
+     {
+      "icon": "Smartphone",
+      "label": "Mobile First"
+     },
+     {
+      "icon": "Activity",
+      "label": "99.9% Uptime"
+     },
+     {
+      "icon": "TrendingUp",
+      "label": "High Conversion"
+     },
+     {
+      "icon": "Database",
+      "label": "Scalable Backend"
+     }
+    ],
+    "stats": [],
+    "title": "Capabilities",
+    "variant": "chips",
+    "highlight": ""
+   },
+   "sort_order": 5,
+   "is_active": 1,
+   "updated_at": "2026-10-29T07:00:40.000Z"
+  },
+  {
+   "id": 41,
+   "page_slug": "website-development",
+   "section_key": "clients",
+   "label": "Our Clients",
+   "content": {
+    "items": [
+     {
+      "link": "",
+      "name": "SASHWANTH TRAVELS",
+      "image": {
+       "alt": "SASHWANTH TRAVELS",
+       "url": "/media/items/saswanthtravels.png",
+       "type": "image",
+       "public_id": ""
+      },
+      "category": "",
+      "location": "Tirunelveli",
+      "description": ""
+     },
+     {
+      "link": "",
+      "name": "CSAFE",
+      "image": {
+       "alt": "CSAFE",
+       "url": "/media/items/Csafe.png",
+       "type": "image",
+       "public_id": ""
+      },
+      "category": "",
+      "location": "Karur",
+      "description": ""
+     },
+     {
+      "link": "",
+      "name": "SUSEE HYUNDAI",
+      "image": {
+       "alt": "SUSEE HYUNDAI",
+       "url": "/media/items/Susee.png",
+       "type": "image",
+       "public_id": ""
+      },
+      "category": "",
+      "location": "Theni",
+      "description": ""
+     },
+     {
+      "link": "",
+      "name": "TRAVU",
+      "image": {
+       "alt": "TRAVU",
+       "url": "/media/items/Travu.png",
+       "type": "image",
+       "public_id": ""
+      },
+      "category": "",
+      "location": "Coimbatore",
+      "description": ""
+     },
+     {
+      "link": "",
+      "name": "MOUNT DENTALCARE",
+      "image": {
+       "alt": "MOUNT DENTALCARE",
+       "url": "/media/items/mountdental.png",
+       "type": "image",
+       "public_id": ""
+      },
+      "category": "",
+      "location": "Chennai",
+      "description": ""
+     },
+     {
+      "link": "",
+      "name": "DHANALAKSHMI ENTERPRISES",
+      "image": {
+       "alt": "DHANALAKSHMI ENTERPRISES",
+       "url": "/media/items/Dana_JvlKkYs.png",
+       "type": "image",
+       "public_id": ""
+      },
+      "category": "",
+      "location": "Trichy",
+      "description": ""
+     },
+     {
+      "link": "",
+      "name": "TRUETECS",
+      "image": {
+       "alt": "TRUETECS",
+       "url": "/media/items/truetech.png",
+       "type": "image",
+       "public_id": ""
+      },
+      "category": "",
+      "location": "Dubai",
+      "description": ""
+     },
+     {
+      "link": "",
+      "name": "LIC AGENCY",
+      "image": {
+       "alt": "LIC AGENCY",
+       "url": "/media/items/Lic.png",
+       "type": "image",
+       "public_id": ""
+      },
+      "category": "",
+      "location": "Madurai",
+      "description": ""
+     },
+     {
+      "link": "",
+      "name": "TS SINGING ARENA",
+      "image": {
+       "alt": "TS SINGING ARENA",
+       "url": "/media/items/tsing.png",
+       "type": "image",
+       "public_id": ""
+      },
+      "category": "",
+      "location": "Chennai",
+      "description": ""
+     },
+     {
+      "link": "",
+      "name": "SJRGROUPS",
+      "image": {
+       "alt": "SJRGROUPS",
+       "url": "/media/items/sjr.png",
+       "type": "image",
+       "public_id": ""
+      },
+      "category": "",
+      "location": "Kovilpatti",
+      "description": ""
+     },
+     {
+      "link": "",
+      "name": "MEDEX",
+      "image": {
+       "alt": "MEDEX",
+       "url": "/media/items/Medex.png",
+       "type": "image",
+       "public_id": ""
+      },
+      "category": "",
+      "location": "Chennai",
+      "description": ""
+     },
+     {
+      "link": "",
+      "name": "VARAHI TOURS & TRAVELS",
+      "image": {
+       "alt": "VARAHI TOURS & TRAVELS",
+       "url": "/media/items/varahi.png",
+       "type": "image",
+       "public_id": ""
+      },
+      "category": "",
+      "location": "Madurai",
+      "description": ""
+     },
+     {
+      "link": "",
+      "name": "NAMMA SURANDAI",
+      "image": {
+       "alt": "NAMMA SURANDAI",
+       "url": "/media/items/nammasu.png",
+       "type": "image",
+       "public_id": ""
+      },
+      "category": "",
+      "location": "Surandai",
+      "description": ""
+     },
+     {
+      "link": "",
+      "name": "GLOBAL TAMIL UNIVERSITY",
+      "image": {
+       "alt": "GLOBAL TAMIL UNIVERSITY",
+       "url": "/media/items/globalim.png",
+       "type": "image",
+       "public_id": ""
+      },
+      "category": "",
+      "location": "Coimbatore",
+      "description": ""
+     },
+     {
+      "link": "",
+      "name": "NTTS",
+      "image": {
+       "alt": "NTTS",
+       "url": "/media/items/ntts.png",
+       "type": "image",
+       "public_id": ""
+      },
+      "category": "",
+      "location": "Chennai",
+      "description": ""
+     },
+     {
+      "link": "",
+      "name": "ANTEX PRIVATE LIMITED",
+      "image": {
+       "alt": "ANTEX PRIVATE LIMITED",
+       "url": "/media/items/Antex.png",
+       "type": "image",
+       "public_id": ""
+      },
+      "category": "",
+      "location": "UAE",
+      "description": ""
+     },
+     {
+      "link": "",
+      "name": "LONDON INDIAN TAMILS",
+      "image": {
+       "alt": "LONDON INDIAN TAMILS",
+       "url": "/media/items/london.png",
+       "type": "image",
+       "public_id": ""
+      },
+      "category": "",
+      "location": "London",
+      "description": ""
+     },
+     {
+      "link": "",
+      "name": "CLASSIC & COMFORT INTERIORS",
+      "image": {
+       "alt": "CLASSIC & COMFORT INTERIORS",
+       "url": "/media/items/classic.png",
+       "type": "image",
+       "public_id": ""
+      },
+      "category": "",
+      "location": "Chennai",
+      "description": ""
+     },
+     {
+      "link": "",
+      "name": "NAGERCOIL BUILDERS",
+      "image": {
+       "alt": "NAGERCOIL BUILDERS",
+       "url": "/media/items/builders.png",
+       "type": "image",
+       "public_id": ""
+      },
+      "category": "",
+      "location": "Nagercoil",
+      "description": ""
+     },
+     {
+      "link": "",
+      "name": "RUSHIK BIO ORGANIC",
+      "image": {
+       "alt": "RUSHIK BIO ORGANIC",
+       "url": "/media/items/Rushik.png",
+       "type": "image",
+       "public_id": ""
+      },
+      "category": "",
+      "location": "Surandai",
+      "description": ""
+     },
+     {
+      "link": "",
+      "name": "OLYMPUS DIAGNOSTICS",
+      "image": {
+       "alt": "OLYMPUS DIAGNOSTICS",
+       "url": "/media/items/olympus.png",
+       "type": "image",
+       "public_id": ""
+      },
+      "category": "",
+      "location": "Bangalore",
+      "description": ""
+     },
+     {
+      "link": "",
+      "name": "CYGMAGM",
+      "image": {
+       "alt": "CYGMAGM",
+       "url": "/media/items/cygmagm.png",
+       "type": "image",
+       "public_id": ""
+      },
+      "category": "",
+      "location": "UAE",
+      "description": ""
+     }
+    ],
+    "title": "Our Clients",
+    "eyebrow": "/ Project Showcase",
+    "highlight": "Clients"
+   },
+   "sort_order": 3,
+   "is_active": 1,
+   "updated_at": "2026-10-29T07:00:40.000Z"
+  },
+  {
+   "id": 46,
+   "page_slug": "website-development",
+   "section_key": "cta",
+   "label": "Call To Action",
+   "content": {
+    "image": {
+     "alt": "",
+     "url": "/media/reference/web-cta.png",
+     "type": "image",
+     "public_id": ""
+    },
+    "title": "YOUR NEXT DIGITAL EXPERIENCE STARTS HERE",
+    "eyebrow": "Let’s Collaborate",
+    "subtitle": "",
+    "description": "",
+    "primary_button": {
+     "link": "/contact",
+     "text": "Create Your Website"
+    },
+    "secondary_button": {
+     "link": "",
+     "text": ""
+    }
+   },
+   "sort_order": 8,
+   "is_active": 1,
+   "updated_at": "2026-10-29T07:00:40.000Z"
+  },
+  {
+   "id": 39,
+   "page_slug": "website-development",
+   "section_key": "hero",
+   "label": "Hero Banner",
+   "content": {
+    "align": "center",
+    "image": {
+     "alt": "Transforming Ideas into Enterprise-Grade Digital Reality",
+     "url": "/media/sections/8b92283e-2871-4d7c-8f0d-ddc58eae6d77.png",
+     "type": "image",
+     "public_id": ""
+    },
+    "title": "Transforming Ideas into Enterprise-Grade Digital Reality",
+    "button": {
+     "link": "",
+     "text": ""
+    },
+    "highlight": "",
+    "description": "We design, build, and scale custom web platforms, mobile apps, and enterprise cloud software that power measurable commercial growth."
+   },
+   "sort_order": 1,
+   "is_active": 1,
+   "updated_at": "2026-10-29T07:00:40.000Z"
+  },
+  {
+   "id": 42,
+   "page_slug": "website-development",
+   "section_key": "journey",
+   "label": "How We Work",
+   "content": {
+    "steps": [
+     {
+      "icon": "Lightbulb",
+      "title": "Discover",
+      "description": "Goals, audience, scope."
+     },
+     {
+      "icon": "PenTool",
+      "title": "Design",
+      "description": "Wireframes and visual UI."
+     },
+     {
+      "icon": "Code2",
+      "title": "Develop",
+      "description": "Clean, fast code."
+     },
+     {
+      "icon": "ClipboardCheck",
+      "title": "Test",
+      "description": "Every device, every browser."
+     },
+     {
+      "icon": "Rocket",
+      "title": "Launch",
+      "description": "Go live and grow."
+     }
+    ],
+    "title": "How We Work",
+    "highlight": "Work"
+   },
+   "sort_order": 4,
+   "is_active": 1,
+   "updated_at": "2026-10-29T07:00:40.000Z"
+  },
+  {
+   "id": 44,
+   "page_slug": "website-development",
+   "section_key": "pricing",
+   "label": "Pricing Packages",
+   "content": {
+    "plans": [
+     {
+      "name": "Single Page Website",
+      "price": "₹ 2,999 + GST",
+      "features": [
+       "1 Year Server Free",
+       "1 Year Domain Free",
+       "Basic Call and Mail Integration",
+       "No Payment Gateway"
+      ],
+      "subtitle": "1-PAGE",
+      "button_link": "/contact",
+      "button_text": "BOOK NOW ↗"
+     },
+     {
+      "name": "Service Based – E-Commerce Website",
+      "price": "₹ 9,999 + GST",
+      "featured": true,
+      "features": [
+       "1 Year Server Free",
+       "1 Year Domain Free",
+       "Service Catalogue",
+       "Appointment Booking",
+       "Payment Gateway"
+      ],
+      "subtitle": "3-PAGES",
+      "button_link": "/contact",
+      "button_text": "BOOK NOW ↗"
+     },
+     {
+      "name": "Customized Website",
+      "price": "₹ 10,000 – ₹15,000 + GST",
+      "features": [
+       "1 Year Server Free",
+       "1 Year Domain Free",
+       "Service Catalogue",
+       "Payment Gateway"
+      ],
+      "subtitle": "Based on Requirements",
+      "button_link": "/contact",
+      "button_text": "BOOK NOW ↗"
+     }
+    ],
+    "title": "Website Pricing Packages",
+    "highlight": "Pricing Packages"
+   },
+   "sort_order": 6,
+   "is_active": 1,
+   "updated_at": "2026-10-29T07:00:40.000Z"
+  },
+  {
+   "id": 40,
+   "page_slug": "website-development",
+   "section_key": "stats",
+   "label": "Stats",
+   "content": {
+    "items": [
+     {
+      "label": "Digital Solutions Delivered",
+      "value": "50+"
+     },
+     {
+      "label": "On-Time Project Delivery",
+      "value": "99.4%"
+     },
+     {
+      "label": "Senior Engineers & Designers",
+      "value": "30+"
+     },
+     {
+      "label": "Countries Served",
+      "value": "5+"
+     }
+    ]
+   },
+   "sort_order": 2,
+   "is_active": 1,
+   "updated_at": "2026-10-29T07:00:40.000Z"
+  }
+ ]
+}
