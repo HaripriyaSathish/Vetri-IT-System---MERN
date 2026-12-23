@@ -6,7 +6,7 @@ export const mediaUrl = (url) => (url && MEDIA_BASE && url.startsWith('/media/')
 
 // Widths the server makes resized WebP copies at (server/src/middleware/resize.js). An image lists every one up
 // to twice its display width, and the browser downloads the smallest that is sharp on that screen.
-// (server/src/middleware/seoHtml.js builds the same list to preload the hero banner: keep the two in step.)
+// (server/src/middleware/ssr.js builds the same list to preload the hero banner: keep the two in step.)
 export const IMAGE_WIDTHS = [160, 320, 480, 640, 900, 1200, 1400, 1920];
 export const imageSrcSet = (url, width) => {
   const max = Math.min(width * 2, 1920);

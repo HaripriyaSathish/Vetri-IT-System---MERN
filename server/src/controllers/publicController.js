@@ -1,4 +1,5 @@
 import pool from '../config/db.js';
+import { getPageData, getSiteData } from '../services/pageData.js';
 import { asyncHandler, httpError } from '../utils/helpers.js';
 import { sendEnquiryMail, sendEnquiryConfirmation } from '../utils/sendEmail.js';
 import { recordVisit } from '../utils/visitors.js';
@@ -9,34 +10,13 @@ export const trackVisit = asyncHandler(async (req, res) => {
   res.status(204).end();
 });
 
-const active = async (table, where = '', params = []) =>
-  (await pool.query(`SELECT * FROM ${table} WHERE is_active = 1 ${where} ORDER BY sort_order, id`, params))[0];
-
 // Global data for header/footer: settings + nav lists
-export const getSite = asyncHandler(async (req, res) => {
-  const [[row]] = await pool.query("SELECT value FROM settings WHERE setting_key = 'site'");
-  const services = await active('services');
-  const solutions = await active('solutions');
-  res.json({
-    settings: row?.value || {},
-    services: services.map(({ slug, title, nav_label, nav_icon, link }) => ({ slug, title, nav_label, nav_icon, link })),
-    solutions: solutions.map(({ slug, tab_label, title }) => ({ slug, tab_label, title })),
-  });
-});
+export const getSite = asyncHandler(async (req, res) => res.json(await getSiteData()));
 
 // Page meta + ordered active sections + collections the sections need
 export const getPage = asyncHandler(async (req, res) => {
-  const slug = req.params.slug;
-  const [[page]] = await pool.query('SELECT * FROM pages WHERE slug = ?', [slug]);
-  const [sections] = await pool.query(
-    'SELECT section_key, content FROM sections WHERE page_slug = ? AND is_active = 1 ORDER BY sort_order', [slug]);
-  if (!page && !sections.length) throw httpError(404, 'Page not found');
-
-  const keys = sections.map((s) => s.section_key);
-  const data = { page: page || { slug }, sections };
-  // home "Our Services" cards; menu-only services (show_on_home = 0) stay in the dropdown
-  if (keys.includes('services')) data.services = (await active('services')).filter((s) => s.show_on_home !== 0);
-  if (keys.includes('solutions')) data.solutions = await active('solutions');
+  const data = await getPageData(req.params.slug);
+  if (!data) throw httpError(404, 'Page not found');
   res.json(data);
 });
 
@@ -57,7 +37,7 @@ export const createEnquiry = asyncHandler(async (req, res) => {
   if (e.message.length > 2000) throw httpError(400, 'Project description is too long');
   const [r] = await pool.query('INSERT INTO enquiries SET ?', [e]);
   sendEnquiryMail(e)
-    .then((sent) => sent && console.log('📧 Enquiry email sent to', process.env.MAIL_TO || process.env.SMTP_USER))
+    .then((sent) => sent && console.log('📧 Enquiry email sent'))
     .catch((err) => console.error('❌ Enquiry email failed:', err.message));
   sendEnquiryConfirmation(e).catch((err) => console.error('❌ Enquiry confirmation email failed:', err.message));
   res.status(201).json({ id: r.insertId, message: 'Thank you! Our team will contact you shortly.' });

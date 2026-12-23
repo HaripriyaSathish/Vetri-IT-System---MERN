@@ -35,6 +35,7 @@ export function ProductShowcase({ c }) {
                   <figure className="vprod__video">
                     <span className="vprod__video-tag"><PlayCircle size={15} />Watch intro</span>
                     <video src={mediaUrl(p.video.url)} controls playsInline preload="metadata" aria-label={p.video.alt || p.name} />
+                    <figcaption className="vprod__caption"><strong>{p.name} intro video</strong>{p.video.alt && <span>{p.video.alt}</span>}</figcaption>
                   </figure>
                 )}
               </div>

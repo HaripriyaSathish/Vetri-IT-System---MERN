@@ -12,6 +12,7 @@ import Visitors from './pages/Visitors';
 import MediaLibrary from './pages/MediaLibrary';
 import Seo from './pages/Seo';
 import SiteSettings from './pages/SiteSettings';
+import SmtpSettings from './pages/SmtpSettings';
 import Account from './pages/Account';
 import './admin.css';
 import './login.css';
@@ -37,6 +38,7 @@ export default function AdminApp() {
             <Route path="media" element={<MediaLibrary />} />
             <Route path="seo" element={<Seo />} />
             <Route path="settings" element={<SiteSettings />} />
+            <Route path="smtp" element={<SmtpSettings />} />
             <Route path="account" element={<Account />} />
             <Route path="*" element={<Navigate to="/admin" replace />} />
           </Route>

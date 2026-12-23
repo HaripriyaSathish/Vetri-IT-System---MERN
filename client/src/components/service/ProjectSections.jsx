@@ -103,8 +103,9 @@ export function Portfolio({ c, data }) {
     .flatMap((s) => (s.content?.items || []).filter((it) => !it.hidden).map((it) => it.name))), [data]);
 
   const term = q.trim().toLowerCase();
-  const shown = inService.filter((it) => (!active || it.industry === active)
-    && (!term || [it.name, it.location, it.description, it.industry, ...(it.tags || [])].join(' ').toLowerCase().includes(term)));
+  const matches = (it) => inCategory(it, cat) && (!active || it.industry === active)
+    && (!term || [it.name, it.location, it.description, it.industry, ...(it.tags || [])].join(' ').toLowerCase().includes(term));
+  const shown = items.filter(matches);
   const reset = () => { setQ(''); setActive(''); setService(''); };
 
   return (
@@ -141,13 +142,14 @@ export function Portfolio({ c, data }) {
           )}
         </Reveal>
 
-        {shown.length ? (
-          <div className="proj__grid" key={`${service}|${active}|${term}`}>
-            {shown.map((it, n) => {
+        {/* every project stays in the page; the filters only hide cards */}
+        <div className="proj__grid" key={`${service}|${active}|${term}`} hidden={!shown.length}>
+            {items.map((it, i) => {
+              const n = shown.indexOf(it); // position among the visible cards (-1 = filtered out)
               const href = siteUrl(it.link);
               const hasCase = it.case_study && caseNames.has(it.case_study);
               return (
-                <article key={`${it.name}-${n}`} className="proj__card" style={{ '--i': Math.min(n, 12) }}>
+                <article key={`${it.name}-${i}`} className="proj__card" hidden={n < 0} style={{ '--i': Math.max(0, Math.min(n, 12)) }}>
                   <div className={`proj__shot${isDesignOnly(it) ? ' proj__shot--logo' : ''}`}>
                     {it.image?.url ? <Media m={it.image} width={640} height={320} /> : <ShotPlaceholder name={it.name} />}
                     {it.industry && <span className="proj__industry">{it.industry}</span>}
@@ -170,8 +172,8 @@ export function Portfolio({ c, data }) {
                 </article>
               );
             })}
-          </div>
-        ) : (
+        </div>
+        {!shown.length && (
           <div className="proj__empty">
             <span className="proj__empty-ic"><Icon name={cat?.icon || 'Search'} size={26} /></span>
             <h3>{term ? `No projects match “${q.trim()}”` : `${cat?.label || 'New'} projects are coming soon`}</h3>
@@ -186,6 +188,20 @@ export function Portfolio({ c, data }) {
 
 /* ---------- Case study popup ---------- */
 const HIGHLIGHT_ICONS = ['Monitor', 'LayoutGrid', 'Settings2', 'Mail'];
+
+// The popup's text, also kept (hidden) in each carousel card: the popup itself only exists once it is opened,
+// and crawlers don't click
+function CaseText({ item }) {
+  return (
+    <div className="pcase__text" hidden>
+      {item.popup_description && <p>{item.popup_description}</p>}
+      {item.challenge && <><h4>The Challenge</h4><p>{item.challenge}</p></>}
+      {item.solution && <><h4>Our Solution</h4><p>{item.solution}</p></>}
+      {item.key_features?.length > 0 && <><h4>Key Features</h4><ul>{item.key_features.map((f) => <li key={f}>{f}</li>)}</ul></>}
+      {item.highlights?.length > 0 && <><h4>Project Highlights</h4><ul>{item.highlights.map((h) => <li key={h}>{h}</li>)}</ul></>}
+    </div>
+  );
+}
 
 function CaseModal({ item, onClose }) {
   const closeRef = useRef(null);
@@ -328,6 +344,7 @@ export function CaseStudies({ c }) {
                   {it.features.map((f) => <li key={f.label}><span><Icon name={f.icon} size={20} /></span>{f.label}</li>)}
                 </ul>
               )}
+              <CaseText item={it} />
             </article>
           ))}
         </div>

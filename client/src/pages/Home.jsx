@@ -1,5 +1,4 @@
-import { useEffect, useState } from 'react';
-import api from '../lib/api';
+import { usePageData } from '../lib/ssrData';
 import { Seo } from '../components/common/Common';
 import Hero from '../components/home/Hero';
 import Ticker from '../components/home/Ticker';
@@ -19,12 +18,7 @@ const registry = {
 };
 
 export default function Home() {
-  const [data, setData] = useState(null);
-  const [error, setError] = useState(false);
-
-  useEffect(() => {
-    api.get('/pages/home').then((r) => setData(r.data)).catch(() => setError(true));
-  }, []);
+  const { data, error } = usePageData('home');
 
   if (error) return <div className="page-state">Unable to load the page. Please try again shortly.</div>;
   if (!data) return <div className="page-state page-state--loading"><span className="loader" /></div>;

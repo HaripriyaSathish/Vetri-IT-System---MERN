@@ -1,5 +1,5 @@
-import { Fragment, useEffect, useState } from 'react';
-import api from '../lib/api';
+import { Fragment } from 'react';
+import { usePageData } from '../lib/ssrData';
 import { SERVICE_SECTION_TYPES } from '../lib/sectionTypes';
 import { Seo } from '../components/common/Common';
 import Cta from '../components/home/Cta';
@@ -44,14 +44,7 @@ const PAGE_EXTRAS = {
 
 // Shared section-based page: About, Contact, Vetri Products and the Our Expertise pages
 export default function ServicePage({ slug, title }) {
-  const [data, setData] = useState(null);
-  const [error, setError] = useState(false);
-
-  useEffect(() => {
-    setData(null);
-    setError(false);
-    api.get(`/pages/${slug}`).then((r) => setData(r.data)).catch(() => setError(true));
-  }, [slug]);
+  const { data, error } = usePageData(slug);
 
   if (error) return <ComingSoon title={title} />;
   if (!data) return <div className="page-state page-state--loading"><span className="loader" /></div>;

@@ -28,6 +28,8 @@
 /* full screenshot at its natural ratio, never cropped (like the live site) */
 .vprod__screen img { display: block; width: 100%; height: auto; }
 .vprod__video { position: relative; background: #0b1530; }
+.vprod__caption { display: grid; gap: 2px; padding: 12px 16px 14px; color: #fff; font-size: 14px; }
+.vprod__caption span { color: #c3cde4; font-size: 13px; line-height: 1.5; }
 .vprod__video video { width: 100%; aspect-ratio: 16 / 9; display: block; background: #000; }
 .vprod__video-tag { position: absolute; z-index: 1; top: 12px; left: 12px; display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; background: rgba(231, 81, 12, 0.92); color: #fff; font-size: 11.5px; font-weight: 700; pointer-events: none; animation: pulse 2.4s infinite; }
 /* screenshot slides in from the left, video from the right */

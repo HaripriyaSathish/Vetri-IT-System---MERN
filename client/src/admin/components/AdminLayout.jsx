@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { NavLink, Outlet, Link, useLocation, useNavigate } from 'react-router-dom';
 import {
   LayoutDashboard, ChevronDown, Users, ListOrdered, Inbox, Images, Search, Settings, KeyRound, LogOut,
-  ExternalLink, PanelLeftClose, PanelLeftOpen, Menu, EyeOff,
+  ExternalLink, PanelLeftClose, PanelLeftOpen, Menu, EyeOff, Mail,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useAdminData } from '../context/AdminDataContext';
@@ -93,6 +93,7 @@ export default function AdminLayout() {
           <p className="adm-side__group">Settings</p>
           <NavLink to="/admin/seo" className="adm-nav" data-tip="SEO Meta Tags"><Search size={19} /><span>SEO Meta Tags</span></NavLink>
           <NavLink to="/admin/settings" className="adm-nav" data-tip="Site Settings"><Settings size={19} /><span>Site Settings</span></NavLink>
+          <NavLink to="/admin/smtp" className="adm-nav" data-tip="Email (SMTP)"><Mail size={19} /><span>Email (SMTP)</span></NavLink>
           <NavLink to="/admin/account" className="adm-nav" data-tip="Account & Password"><KeyRound size={19} /><span>Account & Password</span></NavLink>
         </nav>
 
@@ -135,7 +136,7 @@ export default function AdminLayout() {
 function useCrumbs(pathname, sections = {}) {
   const parts = pathname.replace(/^\/admin\/?/, '').split('/').filter(Boolean);
   const crumbs = [{ label: 'Dashboard', to: parts.length ? '/admin' : null }];
-  const names = { enquiries: 'Enquiries', media: 'Media Library', seo: 'SEO Meta Tags', settings: 'Site Settings', account: 'Account & Password' };
+  const names = { enquiries: 'Enquiries', media: 'Media Library', seo: 'SEO Meta Tags', settings: 'Site Settings', smtp: 'Email (SMTP)', account: 'Account & Password' };
   if (parts[0] === 'pages' && parts[1]) {
     crumbs.push({ label: pageInfo(parts[1]).name, to: parts[2] ? `/admin/pages/${parts[1]}` : null });
     if (parts[2]) crumbs.push({ label: (sections[parts[1]] || []).find((s) => s.section_key === parts[2])?.label || parts[2] });

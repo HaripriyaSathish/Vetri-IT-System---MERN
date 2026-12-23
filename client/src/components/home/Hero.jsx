@@ -26,9 +26,9 @@ export default function Hero({ c }) {
               </SmartLink>
             )}
             {c.demo_video?.url && c.secondary_button?.text && (
-              <button type="button" className="btn btn--glass btn--lg" onClick={() => setVideo(true)}>
+              <a href={mediaUrl(c.demo_video.url)} title={c.demo_video.alt} className="btn btn--glass btn--lg" onClick={(e) => { e.preventDefault(); setVideo(true); }}>
                 <span className="play-pulse"><PlayCircle size={20} /></span>{c.secondary_button.text}
-              </button>
+              </a>
             )}
           </div>
         </div>

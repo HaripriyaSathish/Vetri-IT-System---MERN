@@ -1,11 +1,12 @@
-import transporter from '../config/mailer.js';
+import { getMailer } from '../config/mailer.js';
 import { escapeHtml as h } from './helpers.js';
 
 export const sendEnquiryMail = async (e) => {
-  if (!process.env.SMTP_USER) { console.warn('⚠️  SMTP_USER not set: enquiry email skipped'); return false; }
-  await transporter.sendMail({
-    from: `"Vetri Website" <${process.env.SMTP_USER}>`,
-    to: process.env.MAIL_TO || process.env.SMTP_USER,
+  const mail = await getMailer();
+  if (!mail) { console.warn('⚠️  Email (SMTP) is not set up: enquiry email skipped'); return false; }
+  await mail.transporter.sendMail({
+    from: `"Vetri Website" <${mail.user}>`,
+    to: mail.mailTo,
     replyTo: e.email || undefined,
     subject: `New enquiry from ${e.name}`,
     html: `<h3>New Enquiry</h3>
@@ -18,11 +19,12 @@ export const sendEnquiryMail = async (e) => {
 
 // Confirmation to the visitor (only when they gave an email address)
 export const sendEnquiryConfirmation = async (e) => {
-  if (!process.env.SMTP_USER || !e.email) return false;
-  await transporter.sendMail({
-    from: `"Vetri IT Systems" <${process.env.SMTP_USER}>`,
+  const mail = e.email && await getMailer();
+  if (!mail) return false;
+  await mail.transporter.sendMail({
+    from: `"Vetri IT Systems" <${mail.user}>`,
     to: e.email,
-    replyTo: process.env.MAIL_TO || process.env.SMTP_USER,
+    replyTo: mail.mailTo,
     subject: 'We received your enquiry - Vetri IT Systems',
     html: `<p>Hi ${h(e.name)},</p>
       <p>Thank you for contacting Vetri IT Systems. We have received your enquiry${e.service ? ` about <b>${h(e.service)}</b>` : ''} and our team will contact you shortly.</p>
@@ -31,10 +33,27 @@ export const sendEnquiryConfirmation = async (e) => {
   return true;
 };
 
+// "Send test email" in the admin panel: goes to the enquiry address
+export const sendTestMail = async () => {
+  const mail = await getMailer();
+  if (!mail) return null;
+  await mail.transporter.sendMail({
+    from: `"Vetri Website" <${mail.user}>`,
+    to: mail.mailTo,
+    subject: 'Test email - Vetri IT Systems website',
+    html: '<p>Your email (SMTP) settings are working. Website enquiries will be sent to this address.</p>',
+  });
+  return mail.mailTo;
+};
+
 // Logged once at startup so a missing / blocked SMTP setup shows up in the server logs
-export const checkMailer = () => {
-  if (!process.env.SMTP_USER || !process.env.SMTP_PASS) { console.warn('⚠️  SMTP_USER / SMTP_PASS not set: enquiry emails are disabled'); return; }
-  transporter.verify()
-    .then(() => console.log('📧 SMTP ready, enquiries go to', process.env.MAIL_TO || process.env.SMTP_USER))
-    .catch((err) => console.error('❌ SMTP check failed, enquiry emails will not be delivered:', err.code || '', err.message));
+export const checkMailer = async () => {
+  try {
+    const mail = await getMailer();
+    if (!mail) { console.warn('⚠️  Email (SMTP) is not set up in the admin panel or .env: enquiry emails are disabled'); return; }
+    await mail.transporter.verify();
+    console.log('📧 SMTP ready, enquiries go to', mail.mailTo);
+  } catch (err) {
+    console.error('❌ SMTP check failed, enquiry emails will not be delivered:', err.code || '', err.message);
+  }
 };

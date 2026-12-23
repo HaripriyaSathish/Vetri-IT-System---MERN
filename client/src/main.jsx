@@ -14,17 +14,24 @@ import '@fontsource/inter/500.css';
 import '@fontsource/inter/600.css';
 import '@fontsource/inter/700.css';
 import App from './App';
+import { SsrDataContext, readSsrData } from './lib/ssrData';
 
-// the server puts this page's description/canonical/OG tags in the HTML for crawlers (server/src/middleware/seoHtml.js);
-// react-helmet manages them from here on, so drop the server copies to avoid duplicates
-document.querySelectorAll('[data-ssr]').forEach((el) => el.remove());
+const root = document.getElementById('root');
+const ssrData = readSsrData();
 
-ReactDOM.createRoot(document.getElementById('root')).render(
+const app = (
   <React.StrictMode>
     <HelmetProvider>
-      <BrowserRouter>
-        <App />
-      </BrowserRouter>
+      <SsrDataContext.Provider value={ssrData}>
+        <BrowserRouter>
+          <App />
+        </BrowserRouter>
+      </SsrDataContext.Provider>
     </HelmetProvider>
   </React.StrictMode>
 );
+
+// Public pages arrive as complete HTML (server/src/middleware/ssr.js): React takes over that markup.
+// The admin, unknown addresses and the Vite dev server are rendered here in the browser.
+if (ssrData) ReactDOM.hydrateRoot(root, app);
+else ReactDOM.createRoot(root).render(app);

@@ -33,8 +33,10 @@ function useOpenStatus(openHour = 10, closeHour = 18) {
     const workday = day !== 'Sun';
     return { day, open: workday && hour >= openHour && hour < closeHour };
   };
-  const [status, setStatus] = useState(calc);
+  // the time is read after the page has loaded: the server's HTML can be a minute old
+  const [status, setStatus] = useState({ day: null, open: null });
   useEffect(() => {
+    setStatus(calc());
     const t = setInterval(() => setStatus(calc()), 60000);
     return () => clearInterval(t);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
@@ -200,7 +202,7 @@ export function ContactBlock({ c, page }) {
         <Reveal as="aside" className="vdetails">
           <div className="vdetails__head">
             <h2>{c.details_title}</h2>
-            <span className={`vstatus${open ? ' open' : ''}`}><i />{open ? 'Open now' : 'Closed now · opens 10:00 AM'}</span>
+            {open !== null && <span className={`vstatus${open ? ' open' : ''}`}><i />{open ? 'Open now' : 'Closed now · opens 10:00 AM'}</span>}
           </div>
 
           <div className="vquick">

@@ -6,6 +6,8 @@ import { MEDIA_DIR, pathToUrl, resourceTypeOf, imageDimensions, removeFile } fro
 import { storeChunks } from '../utils/mediaStore.js';
 import { visitorStats } from '../utils/visitors.js';
 import { asyncHandler, httpError } from '../utils/helpers.js';
+import { getSmtpForAdmin, saveSmtp } from '../services/smtpSettings.js';
+import { sendTestMail } from '../utils/sendEmail.js';
 
 /* ---------- Generic collections ---------- */
 const getRes = (name) => {
@@ -104,15 +106,33 @@ export const reorderSections = asyncHandler(async (req, res) => {
 });
 
 /* ---------- Settings ---------- */
+// SMTP has its own routes below, so its password can't be read or overwritten through the general ones
+const generalKey = (key) => { if (key.toLowerCase() === 'smtp') throw httpError(404, 'Not found'); return key; };
+
 export const getSettings = asyncHandler(async (req, res) => {
-  const [[row]] = await pool.query('SELECT value FROM settings WHERE setting_key = ?', [req.params.key]);
+  const [[row]] = await pool.query('SELECT value FROM settings WHERE setting_key = ?', [generalKey(req.params.key)]);
   res.json(row?.value || {});
 });
 
 export const saveSettings = asyncHandler(async (req, res) => {
   const value = JSON.stringify(req.body || {});
-  await pool.upsert('settings', ['setting_key'], { setting_key: req.params.key, value });
+  await pool.upsert('settings', ['setting_key'], { setting_key: generalKey(req.params.key), value });
   res.json({ message: 'Settings saved' });
+});
+
+/* ---------- Email (SMTP) ---------- */
+export const getSmtpSettings = asyncHandler(async (req, res) => res.json(await getSmtpForAdmin()));
+
+export const saveSmtpSettings = asyncHandler(async (req, res) => {
+  await saveSmtp(req.body);
+  res.json(await getSmtpForAdmin());
+});
+
+export const testSmtp = asyncHandler(async (req, res) => {
+  let to;
+  try { to = await sendTestMail(); } catch (err) { throw httpError(502, `Test email failed: ${err.message}`); }
+  if (!to) throw httpError(400, 'Fill in and save the SMTP host, username and password first');
+  res.json({ to });
 });
 
 /* ---------- Dashboard ---------- */

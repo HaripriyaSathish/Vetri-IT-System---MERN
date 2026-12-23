@@ -134,6 +134,7 @@ export function Seo({ page }) {
       {page.meta_keywords && <meta name="keywords" content={page.meta_keywords} />}
       {page.meta_title && <meta property="og:title" content={page.meta_title} />}
       {page.meta_description && <meta property="og:description" content={page.meta_description} />}
+      <meta property="og:url" content={canonical} />
       {page.og_image?.url && <meta property="og:image" content={page.og_image.url} />}
     </Helmet>
   );

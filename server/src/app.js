@@ -10,7 +10,7 @@ import { notFound, errorHandler } from './middleware/errorHandler.js';
 import { MEDIA_DIR, MEDIA_URL } from './config/storage.js';
 import { restoreFromDatabase } from './utils/mediaStore.js';
 import { resizeImage } from './middleware/resize.js';
-import { seoHtml } from './middleware/seoHtml.js';
+import { ssr, clearSsrCacheOnSave } from './middleware/ssr.js';
 
 const app = express();
 app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' }, contentSecurityPolicy: false }));
@@ -32,14 +32,17 @@ app.use(MEDIA_URL, forceDownload, resizeImage,express.static(MEDIA_DIR, { maxAge
 app.get('/api/health', (req, res) => res.json({ status: 'ok' }));
 app.use('/api', publicRoutes);
 app.use('/api/auth', authRoutes);
-app.use('/api/admin', adminRoutes);
+app.use('/api/admin', clearSsrCacheOnSave, adminRoutes);
 
 // Production: serve the built React app (client/dist) from the same server
-const CLIENT_DIST = path.resolve(MEDIA_DIR, '../../client/dist');
+const CLIENT_DIR = path.resolve(MEDIA_DIR, '../../client');
+const CLIENT_DIST = path.join(CLIENT_DIR, 'dist');
 if (fs.existsSync(CLIENT_DIST)) {
+  const renderPage = ssr(CLIENT_DIR);
+  app.get('/index.html', renderPage); // the bare template must not be served as a page: redirects to /
   app.use(express.static(CLIENT_DIST, { index: false, maxAge: '7d' }));
-  // each page's title, meta description and H1 are in the HTML itself (middleware/seoHtml.js)
-  app.get(/^\/(?!api\/|media\/).*/, seoHtml(path.join(CLIENT_DIST, 'index.html')));
+  // every public page is sent as complete HTML (middleware/ssr.js)
+  app.get(/^\/(?!api\/|media\/).*/, renderPage);
 }
 
 app.use(notFound);

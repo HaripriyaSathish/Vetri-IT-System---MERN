@@ -29,6 +29,10 @@ a.put('/sections/reorder', admin.reorderSections);
 a.get('/sections/:page/:key', admin.getSection);
 a.put('/sections/:id', admin.updateSection);
 
+a.get('/smtp', admin.getSmtpSettings);
+a.put('/smtp', admin.saveSmtpSettings);
+a.post('/smtp/test', admin.testSmtp);
+
 a.get('/settings/:key', admin.getSettings);
 a.put('/settings/:key', admin.saveSettings);
 

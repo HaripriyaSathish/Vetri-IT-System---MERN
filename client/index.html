@@ -26,13 +26,26 @@
       "logo": "https://vetriitsystems.com/media/branding/vetri-it-systems-logo.png"
     }
     </script>
+    <!-- without JavaScript the scroll animations never start: show everything they would reveal -->
+    <noscript><style>
+      .reveal, .hero__in, .process__arrow, .shero__badge, .reveal li, .svc-card__no, .pjourney__step, .vfl-wrap, .vservices, .vprod__screen, .vprod__video, .pcar__card, .pcase__card, .pcase__card .pcase__copy > *, .pcase__chip { opacity: 1 !important; transform: none !important; filter: none !important; }
+      .reveal .w > span, .hero .w > span { transform: none !important; }
+      .img-wipe img { clip-path: none !important; }
+      .pfaq__a { grid-template-rows: 1fr !important; }
+      .pfaq__a p { padding-bottom: 18px !important; }
+      .proj__card { animation: none !important; opacity: 1 !important; }
+      .solution[hidden] { display: block !important; margin-top: 26px; }
+      .pcase__text { display: block !important; grid-column: 1 / -1; padding: 0 28px 24px; }
+    </style></noscript>
+    <!--ssr-head-->
   </head>
   <body>
     <!-- Google Tag Manager (noscript) -->
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MB49VWZM"
     height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- End Google Tag Manager (noscript) -->
-    <div id="root"></div>
+    <div id="root"><!--ssr-html--></div>
+    <!--ssr-data-->
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
